@@ -15,10 +15,7 @@
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
 *:not(input):not(textarea):not([contenteditable]){-webkit-user-select:none;user-select:none;}
 
-/* ═══════════════════════════════════════
-   THEME SYSTEM — 4 Themes
-   midnight | ivory | dusk | sage
-═══════════════════════════════════════ */
+
 :root{
   /* ABYSS — electric blue-black */
   --bg:       #03050F;
@@ -67,18 +64,18 @@
 
 /* DUSK — deep rose-amber twilight */
 .warm{
-  /* EMBER — deep charcoal-amber, warm and rich */
-  --bg:#0E0A04;--bg2:#1A1206;--bg3:#231808;
-  --surface:rgba(220,160,60,0.055);--surface2:rgba(220,160,60,0.10);
-  --border:rgba(200,140,40,0.12);--border2:rgba(200,140,40,0.22);
-  --txt:#FFF0D4;--txt2:rgba(255,240,212,0.62);--txt3:rgba(255,240,212,0.36);--txt4:rgba(255,240,212,0.16);
-  --gold:#E8A030;--gold-lt:#FFBE50;--gold-dk:#A06010;
-  --gold-glow:rgba(232,160,48,0.24);--gold-rim:rgba(232,160,48,0.32);--gold-fill:rgba(232,160,48,0.10);
-  --accent:#E8A030;
+  /* NOIR — pure graphite black */
+  --bg:#090909;--bg2:#111111;--bg3:#1C1C1C;
+  --surface:rgba(255,255,255,0.04);--surface2:rgba(255,255,255,0.075);
+  --border:rgba(255,255,255,0.08);--border2:rgba(255,255,255,0.14);
+  --txt:#EFEFEF;--txt2:rgba(239,239,239,0.62);--txt3:rgba(239,239,239,0.36);--txt4:rgba(239,239,239,0.14);
+  --gold:#B8B8B8;--gold-lt:#D8D8D8;--gold-dk:#707070;
+  --gold-glow:rgba(184,184,184,0.15);--gold-rim:rgba(184,184,184,0.22);--gold-fill:rgba(184,184,184,0.08);
+  --accent:#B8B8B8;
   --green:#40CC80;--green-bg:rgba(64,204,128,0.10);--green-rim:rgba(64,204,128,0.28);
-  --pattern-opacity: 0.07;
+  --pattern-opacity: 0.05;
   --pattern-blend:   screen;
-  --shell-bg: radial-gradient(ellipse 120% 55% at 50% -5%, rgba(180,90,10,0.28) 0%, transparent 58%), #0E0A04;
+  --shell-bg: #090909;
 }
 
 /* SAGE — deep forest green with warm gold */
@@ -562,7 +559,7 @@ body{display:flex;justify-content:center;font-family:'Plus Jakarta Sans',sans-se
 }
 .sw-midnight{background:conic-gradient(#03050F 0deg 160deg,#4E9FFF 160deg 280deg,#03050F 280deg 360deg);}
 .sw-white{background:conic-gradient(#F0F4FF 0deg 160deg,#1A4FCC 160deg 280deg,#F0F4FF 280deg 360deg);}
-.sw-warm{background:conic-gradient(#0E0A04 0deg 160deg,#E8A030 160deg 280deg,#0E0A04 280deg 360deg);}
+.sw-warm{background:conic-gradient(#090909 0deg 160deg,#B8B8B8 160deg 280deg,#090909 280deg 360deg);}
 .theme-label{font-size:9.5px;font-weight:700;color:var(--txt3);text-transform:uppercase;letter-spacing:0.06em;}
 .theme-tile.active .theme-label{color:var(--gold);}
 
@@ -2518,7 +2515,7 @@ body{display:flex;justify-content:center;font-family:'Plus Jakarta Sans',sans-se
             </div>
             <div class="theme-tile" id="sw-warm" onclick="setTheme('warm')">
               <div class="theme-swatch sw-warm"></div>
-              <div class="theme-label">Ember</div>
+              <div class="theme-label">Noir</div>
             </div>
           </div>
         </div>
@@ -2960,7 +2957,7 @@ const THEME_ICONS={
 function applyTheme(t){
   // Migrate old theme names
   if(t==='ivory'||t==='light') t='white';
-  if(t==='dusk'||t==='sage') t='warm';
+  if(t==='dusk'||t==='sage'||t==='ember') t='warm';
   S.theme=t;
   const shell=$('shell');
   shell.className='';
