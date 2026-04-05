@@ -2056,7 +2056,7 @@ function triggerAzan(prayer){
 // ── Iqama alert ──
 function triggerIqamaAlert(prayer){
   if(!S.azanIqamaAlert||!S.azanPerPrayer[prayer.name]) return;
-  const IQAMA_OFFSET={Fajr:20,Dhuhr:15,Asr:15,Maghrib:5,Isha:15};
+  const IQAMA_OFFSET={Fajr:15,Dhuhr:12,Asr:12,Maghrib:8,Isha:10};
   const mins=IQAMA_OFFSET[prayer.name]||10;
   const iq=prayer;
   let b=$('azan-banner');
