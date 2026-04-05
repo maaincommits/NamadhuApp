@@ -4,8 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#0a0a0f">
-<title>Salah</title>
+<title>Salah — Maldives Prayer Times</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=DM+Serif+Display:ital@0;1&family=Noto+Naskh+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -19,70 +20,69 @@
    midnight | ivory | dusk | sage
 ═══════════════════════════════════════ */
 :root{
-  /* MIDNIGHT — deep navy/indigo with gold */
-  --bg:       #0a0a14;
-  --bg2:      #0f0f1e;
-  --bg3:      #141428;
-  --surface:  rgba(255,255,255,0.04);
-  --surface2: rgba(255,255,255,0.07);
-  --border:   rgba(255,255,255,0.08);
-  --border2:  rgba(255,255,255,0.14);
-  --txt:      #F2EEE6;
-  --txt2:     rgba(242,238,230,0.60);
-  --txt3:     rgba(242,238,230,0.34);
-  --txt4:     rgba(242,238,230,0.16);
-  --gold:     #C8941A;
-  --gold-lt:  #E8B832;
-  --gold-dk:  #8a6210;
-  --gold-glow:rgba(200,148,26,0.20);
-  --gold-rim: rgba(200,148,26,0.25);
-  --gold-fill:rgba(200,148,26,0.10);
-  --green:    #3DB884;
-  --green-bg: rgba(61,184,132,0.10);
-  --green-rim:rgba(61,184,132,0.28);
-  --pattern-opacity: 0.07;
+  /* ABYSS — electric blue-black */
+  --bg:       #03050F;
+  --bg2:      #060A1A;
+  --bg3:      #0A1028;
+  --surface:  rgba(60,120,255,0.06);
+  --surface2: rgba(60,120,255,0.11);
+  --border:   rgba(80,140,255,0.10);
+  --border2:  rgba(80,140,255,0.20);
+  --txt:      #E8EFFF;
+  --txt2:     rgba(232,239,255,0.62);
+  --txt3:     rgba(232,239,255,0.36);
+  --txt4:     rgba(232,239,255,0.16);
+  --gold:     #4E9FFF;
+  --gold-lt:  #80BFFF;
+  --gold-dk:  #1E5FCC;
+  --gold-glow:rgba(78,159,255,0.22);
+  --gold-rim: rgba(78,159,255,0.28);
+  --gold-fill:rgba(78,159,255,0.10);
+  --accent:   #4E9FFF;
+  --green:    #30D080;
+  --green-bg: rgba(48,208,128,0.10);
+  --green-rim:rgba(48,208,128,0.28);
+  --pattern-opacity: 0.055;
   --pattern-blend:   screen;
   --r:18px;--r-sm:12px;--r-xs:8px;--r-pill:100px;--px:18px;
+  /* Blue glow for shell bg */
+  --shell-bg: radial-gradient(ellipse 120% 60% at 50% -10%, rgba(20,60,180,0.35) 0%, transparent 60%), #03050F;
 }
 
 /* IVORY — warm parchment with deep brown */
-.ivory{
-  --bg:#F5F0E8;--bg2:#EDE6D8;--bg3:#E4DACB;
-  --surface:rgba(0,0,0,0.04);--surface2:rgba(0,0,0,0.07);
-  --border:rgba(0,0,0,0.08);--border2:rgba(0,0,0,0.15);
-  --txt:#1E1610;--txt2:rgba(30,22,16,0.62);--txt3:rgba(30,22,16,0.38);--txt4:rgba(30,22,16,0.16);
-  --gold:#8B5E08;--gold-lt:#B07A10;--gold-dk:#5E3E04;
-  --gold-glow:rgba(139,94,8,0.15);--gold-rim:rgba(139,94,8,0.30);--gold-fill:rgba(139,94,8,0.09);
-  --green:#1A8A5A;--green-bg:rgba(26,138,90,0.10);--green-rim:rgba(26,138,90,0.28);
-  --pattern-opacity: 0.18;
+.white{
+  /* PEARL — cool white with slate accents */
+  --bg:#F0F4FF;--bg2:#E8EDF8;--bg3:#DDE3F5;
+  --surface:rgba(10,20,80,0.04);--surface2:rgba(10,20,80,0.075);
+  --border:rgba(10,20,80,0.08);--border2:rgba(10,20,80,0.14);
+  --txt:#0A0F2E;--txt2:rgba(10,15,46,0.62);--txt3:rgba(10,15,46,0.38);--txt4:rgba(10,15,46,0.15);
+  --gold:#1A4FCC;--gold-lt:#2D6AFF;--gold-dk:#0E2E88;
+  --gold-glow:rgba(26,79,204,0.14);--gold-rim:rgba(26,79,204,0.26);--gold-fill:rgba(26,79,204,0.07);
+  --accent:#1A4FCC;
+  --green:#0A7A48;--green-bg:rgba(10,122,72,0.08);--green-rim:rgba(10,122,72,0.24);
+  --pattern-opacity: 0.09;
   --pattern-blend:   multiply;
+  --shell-bg: radial-gradient(ellipse 100% 50% at 50% 0%, rgba(100,140,255,0.12) 0%, transparent 55%), #F0F4FF;
 }
 
 /* DUSK — deep rose-amber twilight */
-.dusk{
-  --bg:#160C0A;--bg2:#1E1008;--bg3:#261408;
-  --surface:rgba(255,200,120,0.05);--surface2:rgba(255,200,120,0.09);
-  --border:rgba(255,180,80,0.10);--border2:rgba(255,180,80,0.18);
-  --txt:#F8E8D0;--txt2:rgba(248,232,208,0.60);--txt3:rgba(248,232,208,0.34);--txt4:rgba(248,232,208,0.15);
-  --gold:#E8842A;--gold-lt:#F5A040;--gold-dk:#A0540A;
-  --gold-glow:rgba(232,132,42,0.22);--gold-rim:rgba(232,132,42,0.28);--gold-fill:rgba(232,132,42,0.10);
-  --green:#40C070;--green-bg:rgba(64,192,112,0.10);--green-rim:rgba(64,192,112,0.28);
-  --pattern-opacity: 0.08;
+.warm{
+  /* EMBER — deep charcoal-amber, warm and rich */
+  --bg:#0E0A04;--bg2:#1A1206;--bg3:#231808;
+  --surface:rgba(220,160,60,0.055);--surface2:rgba(220,160,60,0.10);
+  --border:rgba(200,140,40,0.12);--border2:rgba(200,140,40,0.22);
+  --txt:#FFF0D4;--txt2:rgba(255,240,212,0.62);--txt3:rgba(255,240,212,0.36);--txt4:rgba(255,240,212,0.16);
+  --gold:#E8A030;--gold-lt:#FFBE50;--gold-dk:#A06010;
+  --gold-glow:rgba(232,160,48,0.24);--gold-rim:rgba(232,160,48,0.32);--gold-fill:rgba(232,160,48,0.10);
+  --accent:#E8A030;
+  --green:#40CC80;--green-bg:rgba(64,204,128,0.10);--green-rim:rgba(64,204,128,0.28);
+  --pattern-opacity: 0.07;
   --pattern-blend:   screen;
+  --shell-bg: radial-gradient(ellipse 120% 55% at 50% -5%, rgba(180,90,10,0.28) 0%, transparent 58%), #0E0A04;
 }
 
 /* SAGE — deep forest green with warm gold */
-.sage{
-  --bg:#080F0A;--bg2:#0C1610;--bg3:#101C14;
-  --surface:rgba(180,230,160,0.04);--surface2:rgba(180,230,160,0.07);
-  --border:rgba(160,220,140,0.09);--border2:rgba(160,220,140,0.16);
-  --txt:#E8F2E4;--txt2:rgba(232,242,228,0.60);--txt3:rgba(232,242,228,0.34);--txt4:rgba(232,242,228,0.15);
-  --gold:#C8A830;--gold-lt:#E4C840;--gold-dk:#8A7010;
-  --gold-glow:rgba(200,168,48,0.20);--gold-rim:rgba(200,168,48,0.26);--gold-fill:rgba(200,168,48,0.09);
-  --green:#50D890;--green-bg:rgba(80,216,144,0.10);--green-rim:rgba(80,216,144,0.28);
-  --pattern-opacity: 0.07;
-  --pattern-blend:   screen;
-}
+
 
 html,body{height:100%;background:var(--bg);}
 body{display:flex;justify-content:center;font-family:'Plus Jakarta Sans',sans-serif;color:var(--txt);overflow:hidden;}
@@ -131,25 +131,48 @@ body{display:flex;justify-content:center;font-family:'Plus Jakarta Sans',sans-se
 /* Radial glow at top */
 #top-glow{
   position:absolute;
-  top:-80px;left:50%;transform:translateX(-50%);
-  width:360px;height:360px;border-radius:50%;
-  background:radial-gradient(circle, var(--gold-glow) 0%, transparent 68%);
+  top:-100px;left:50%;transform:translateX(-50%);
+  width:420px;height:420px;border-radius:50%;
+  background:radial-gradient(circle, var(--gold-glow) 0%, transparent 65%);
   pointer-events:none;z-index:0;
   transition:background 0.5s;
 }
 
 /* ═══ SCROLL ═══ */
 #content{
-  flex:1;overflow-y:auto;overflow-x:hidden;
+  flex:1;overflow:hidden;
   position:relative;z-index:1;
+}
+
+.tab-page{
+  display:none;
+  position:absolute;inset:0;
+  opacity:0;
+  transform:translateX(18px);
+  transition:opacity 0.32s cubic-bezier(0.4,0,0.2,1),
+             transform 0.32s cubic-bezier(0.4,0,0.2,1);
+  pointer-events:none;
+  overflow-y:auto;
   padding-bottom:96px;
-  scroll-behavior:smooth;
   -webkit-overflow-scrolling:touch;
 }
-#content::-webkit-scrollbar{display:none;}
-
-.tab-page{display:none;animation:fadeUp 0.3s ease both;}
-.tab-page.active{display:block;}
+.tab-page::-webkit-scrollbar{display:none;}
+.tab-page.active{
+  display:block;
+  opacity:1;
+  transform:translateX(0);
+  pointer-events:all;
+  position:relative;
+  width:100%;
+  height:100%;
+}
+.tab-page.slide-out{
+  display:block;
+  opacity:0;
+  transform:translateX(-18px);
+  pointer-events:none;
+  position:absolute;
+}
 @keyframes fadeUp{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
 
 /* ═══ HEADER ═══ */
@@ -186,22 +209,62 @@ body{display:flex;justify-content:center;font-family:'Plus Jakarta Sans',sans-se
 .hbtn:hover{background:var(--surface2);color:var(--txt);border-color:var(--border2);}
 
 /* ═══ CLOCK HERO ═══ */
-.clock-hero{
-  padding:16px var(--px) 20px;
-  text-align:center;position:relative;
-}
-.clock-date{
-  font-size:11px;font-weight:500;color:var(--txt3);
-  letter-spacing:0.03em;margin-top:5px;
-}
-.clock-hijri-top{
+
+/* ── REDESIGNED CLOCK ── */
+.clock-hero{padding:12px var(--px) 18px;position:relative;min-height:180px;}
+.clock-top-row{display:flex;justify-content:center;margin-bottom:10px;}
+.clock-hijri-pill{
   font-family:'Noto Naskh Arabic',serif;
-  font-size:15px;color:var(--gold);direction:rtl;
-  letter-spacing:0.02em;margin-bottom:4px;line-height:1.4;
+  font-size:16px;color:var(--gold);direction:rtl;
+  line-height:1.4;letter-spacing:0.02em;
+  background:var(--gold-fill);border:1px solid var(--gold-rim);
+  border-radius:var(--r-pill);padding:4px 16px;
+  backdrop-filter:blur(12px);
 }
-.clock-date-bottom{
-  font-size:10.5px;font-weight:500;color:var(--txt3);
-  letter-spacing:0.01em;margin-top:5px;
+.clock-center{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  margin-bottom:8px;
+  min-height:100px;
+}
+.clock-hm{
+  font-family:'DM Serif Display',serif;
+  font-size:82px;line-height:1;
+  color:var(--txt);letter-spacing:-5px;
+  min-height:90px;
+}
+.clock-meridiem-block{
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  margin-bottom:6px;
+}
+.clock-ampm{
+  font-size:14px;font-weight:700;letter-spacing:0.12em;
+  color:var(--gold);background:var(--gold-fill);
+  border:1px solid var(--gold-rim);border-radius:6px;
+  padding:3px 8px;
+}
+.clock-secs-ring{
+  position:relative;width:38px;height:38px;
+  display:flex;align-items:center;justify-content:center;
+}
+.clock-ring-svg{
+  position:absolute;inset:0;width:100%;height:100%;
+  transform:rotate(-90deg);
+}
+.clock-ring-bg{fill:none;stroke:var(--border2);stroke-width:2.5;}
+.clock-ring-fg{
+  fill:none;stroke:var(--gold);stroke-width:2.5;
+  stroke-linecap:round;
+  transition:stroke-dashoffset 1s linear;
+}
+.clock-secs-num{
+  font-family:'DM Serif Display',serif;
+  font-size:13px;color:var(--txt2);line-height:1;
+  position:relative;z-index:1;
+}
+.clock-date-row{
+  text-align:center;
+  font-size:11px;font-weight:500;color:var(--txt3);
+  letter-spacing:0.04em;
 }
 .clock-wrap{display:flex;align-items:baseline;justify-content:center;gap:4px;}
 .clock-digits{
@@ -486,7 +549,7 @@ body{display:flex;justify-content:center;font-family:'Plus Jakarta Sans',sans-se
 .toggle-sw.on .toggle-knob{transform:translateX(20px);}
 
 /* ─── Theme Picker (4 tiles) ─── */
-.theme-row{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;padding:14px 16px;}
+.theme-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:14px 16px;}
 .theme-tile{
   padding:10px 4px 8px;border-radius:var(--r-sm);
   border:1.5px solid var(--border);
@@ -497,17 +560,16 @@ body{display:flex;justify-content:center;font-family:'Plus Jakarta Sans',sans-se
   width:28px;height:28px;border-radius:50%;
   margin:0 auto 6px;border:2px solid rgba(255,255,255,0.12);
 }
-.sw-midnight{background:conic-gradient(#0a0a14 0deg 180deg,#C8941A 180deg 360deg);}
-.sw-ivory{background:conic-gradient(#F5F0E8 0deg 180deg,#8B5E08 180deg 360deg);}
-.sw-dusk{background:conic-gradient(#160C0A 0deg 180deg,#E8842A 180deg 360deg);}
-.sw-sage{background:conic-gradient(#080F0A 0deg 180deg,#C8A830 180deg 360deg);}
+.sw-midnight{background:conic-gradient(#03050F 0deg 160deg,#4E9FFF 160deg 280deg,#03050F 280deg 360deg);}
+.sw-white{background:conic-gradient(#F0F4FF 0deg 160deg,#1A4FCC 160deg 280deg,#F0F4FF 280deg 360deg);}
+.sw-warm{background:conic-gradient(#0E0A04 0deg 160deg,#E8A030 160deg 280deg,#0E0A04 280deg 360deg);}
 .theme-label{font-size:9.5px;font-weight:700;color:var(--txt3);text-transform:uppercase;letter-spacing:0.06em;}
 .theme-tile.active .theme-label{color:var(--gold);}
 
 /* ═══ MODAL ═══ */
-.modal-shade{position:absolute;inset:0;z-index:50;background:rgba(0,0,0,0.65);backdrop-filter:blur(6px);display:flex;flex-direction:column;justify-content:flex-end;opacity:0;pointer-events:none;transition:opacity 0.25s;}
-.modal-shade.open{opacity:1;pointer-events:all;}
-.modal-sheet{background:var(--bg2);border-radius:var(--r) var(--r) 0 0;border-top:1px solid var(--border2);max-height:82dvh;overflow:hidden;display:flex;flex-direction:column;transform:translateY(100%);transition:transform 0.3s cubic-bezier(0.32,0.72,0,1);}
+.modal-shade{position:absolute;inset:0;z-index:50;background:rgba(0,0,0,0);backdrop-filter:blur(0px);display:flex;flex-direction:column;justify-content:flex-end;pointer-events:none;transition:background 0.3s ease, backdrop-filter 0.3s ease;}
+.modal-shade.open{background:rgba(0,0,0,0.65);backdrop-filter:blur(8px);pointer-events:all;}
+.modal-sheet{background:var(--bg2);border-radius:var(--r) var(--r) 0 0;border-top:1px solid var(--border2);max-height:82dvh;overflow:hidden;display:flex;flex-direction:column;transform:translateY(100%);transition:transform 0.38s cubic-bezier(0.32,0.72,0,1);}
 .modal-shade.open .modal-sheet{transform:translateY(0);}
 .modal-drag{width:36px;height:4px;border-radius:2px;background:var(--border2);margin:12px auto 0;}
 .modal-hdr{display:flex;align-items:center;justify-content:space-between;padding:12px 20px 14px;border-bottom:1px solid var(--border);}
@@ -765,6 +827,158 @@ body{display:flex;justify-content:center;font-family:'Plus Jakarta Sans',sans-se
 .spp-name{display:flex;flex-direction:column;gap:1px;}
 .spp-en{font-size:13px;font-weight:500;color:var(--txt);}
 .spp-dv{font-family:'Faruma',sans-serif;font-size:11.5px;color:var(--txt3);direction:rtl;}
+
+/* ═══ IQAMA TIMING SETTINGS ═══ */
+.iqama-timing-grid{padding:6px 0;}
+.iqama-row{
+  display:flex;align-items:center;
+  padding:10px 16px;
+  border-bottom:1px solid var(--border);
+}
+.iqama-row:last-child{border-bottom:none;}
+.iqama-row-left{flex:1;display:flex;flex-direction:column;gap:1px;}
+.iqama-row-en{font-size:13px;font-weight:500;color:var(--txt);}
+.iqama-row-dv{font-family:'Faruma',sans-serif;font-size:11px;color:var(--txt3);direction:rtl;}
+.iqama-stepper{display:flex;align-items:center;gap:0;}
+.iqama-btn{
+  width:30px;height:30px;border-radius:50%;
+  background:var(--surface2);border:1px solid var(--border2);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;font-size:16px;color:var(--txt2);
+  transition:all 0.15s;flex-shrink:0;
+  font-weight:300;line-height:1;
+}
+.iqama-btn:hover{background:var(--gold-fill);color:var(--gold);border-color:var(--gold-rim);}
+.iqama-btn:active{transform:scale(0.92);}
+.iqama-val{
+  font-family:'DM Serif Display',serif;
+  font-size:18px;color:var(--txt);
+  min-width:42px;text-align:center;
+  letter-spacing:-0.5px;
+}
+.iqama-unit{font-size:10px;color:var(--txt3);margin-left:2px;}
+
+/* ═══ QURAN PAGE ═══ */
+.quran-search-btn{
+  width:36px;height:36px;border-radius:50%;
+  background:var(--surface);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;color:var(--txt2);transition:all 0.2s;
+}
+.quran-search-btn:hover{background:var(--surface2);color:var(--txt);}
+.quran-search-bar{padding:0 var(--px) 10px;}
+.quran-search-bar input{
+  width:100%;background:var(--surface2);
+  border:1px solid var(--border2);border-radius:var(--r-sm);
+  padding:10px 14px;font-size:13px;color:var(--txt);
+  font-family:'Plus Jakarta Sans',sans-serif;outline:none;
+}
+.quran-search-bar input::placeholder{color:var(--txt3);}
+.surah-list{
+  padding:0 var(--px);
+  display:flex;flex-direction:column;gap:7px;
+  padding-bottom:12px;
+}
+.surah-card{
+  display:flex;align-items:center;gap:12px;
+  padding:12px 14px;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--r-sm);backdrop-filter:blur(16px);
+  cursor:pointer;transition:all 0.2s;
+}
+.surah-card:hover{background:var(--surface2);border-color:var(--border2);transform:translateX(2px);}
+.surah-card:active{transform:scale(0.98);}
+.surah-num{
+  width:36px;height:36px;border-radius:50%;
+  background:var(--gold-fill);border:1px solid var(--gold-rim);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;font-size:11px;font-weight:700;color:var(--gold);
+}
+.surah-info{flex:1;min-width:0;}
+.surah-en{font-size:13px;font-weight:600;color:var(--txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.surah-meaning{font-size:11px;color:var(--txt3);margin-top:1px;}
+.surah-right{text-align:right;flex-shrink:0;}
+.surah-ar{
+  font-family:'Noto Naskh Arabic',serif;
+  font-size:17px;color:var(--txt);direction:rtl;line-height:1.3;
+}
+.surah-verses{font-size:10px;color:var(--txt3);margin-top:2px;font-weight:500;}
+
+/* ═══ SETTINGS SHEET MODALS (Iqama + Per-Prayer) ═══ */
+.settings-sheet-shade{
+  position:absolute;inset:0;z-index:60;
+  background:rgba(0,0,0,0);backdrop-filter:blur(0px);
+  display:flex;flex-direction:column;justify-content:flex-end;
+  pointer-events:none;
+  transition:background 0.3s ease, backdrop-filter 0.3s ease;
+}
+.settings-sheet-shade.open{
+  background:rgba(0,0,0,0.68);backdrop-filter:blur(8px);
+  pointer-events:all;
+}
+.settings-sheet{
+  background:var(--bg2);
+  border-radius:var(--r) var(--r) 0 0;
+  border-top:1px solid var(--border2);
+  max-height:78dvh;overflow:hidden;
+  display:flex;flex-direction:column;
+  transform:translateY(100%);
+  transition:transform 0.38s cubic-bezier(0.32,0.72,0,1);
+}
+.settings-sheet-shade.open .settings-sheet{transform:translateY(0);}
+.settings-sheet-drag{width:36px;height:4px;border-radius:2px;background:var(--border2);margin:12px auto 0;}
+.settings-sheet-hdr{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 20px 14px;border-bottom:1px solid var(--border);
+}
+.settings-sheet-title{font-size:15px;font-weight:700;color:var(--txt);}
+.settings-sheet-close{
+  width:28px;height:28px;border-radius:50%;
+  background:var(--surface2);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;color:var(--txt3);
+  transition:all 0.15s;
+}
+.settings-sheet-close:hover{color:var(--txt);background:var(--surface2);}
+.settings-sheet-body{overflow-y:auto;flex:1;padding:8px 0 20px;}
+.settings-sheet-body::-webkit-scrollbar{display:none;}
+
+/* ═══ COLLAPSED SETTINGS TRIGGERS ═══ */
+.settings-trigger-btn{
+  display:flex;align-items:center;gap:12px;
+  padding:14px 16px;cursor:pointer;
+  transition:background 0.15s;
+}
+.settings-trigger-btn:hover{background:var(--surface2);}
+.stb-icon{
+  width:32px;height:32px;border-radius:var(--r-xs);
+  background:var(--surface2);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;color:var(--txt2);
+}
+.stb-text{flex:1;}
+.stb-label{font-size:13px;font-weight:500;color:var(--txt);}
+.stb-sub{font-size:11px;color:var(--txt3);margin-top:1px;}
+.stb-arrow{color:var(--txt4);}
+
+/* Per-prayer sheet rows */
+.pps-row{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:13px 20px;border-bottom:1px solid var(--border);
+}
+.pps-row:last-child{border-bottom:none;}
+.pps-left{display:flex;flex-direction:column;gap:2px;}
+.pps-en{font-size:14px;font-weight:600;color:var(--txt);}
+.pps-dv{font-family:'Faruma',sans-serif;font-size:12px;color:var(--txt3);direction:rtl;}
+.pps-icons{display:flex;gap:8px;align-items:center;}
+.pps-icon-btn{
+  width:32px;height:32px;border-radius:50%;
+  background:var(--surface2);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;color:var(--txt3);transition:all 0.18s;
+  font-size:14px;
+}
+.pps-icon-btn.active{background:var(--gold-fill);border-color:var(--gold-rim);color:var(--gold);}
 </style>
 </head>
 <body>
@@ -798,13 +1012,24 @@ body{display:flex;justify-content:center;font-family:'Plus Jakarta Sans',sans-se
       </div>
 
       <div class="clock-hero">
-        <div class="clock-hijri-top" id="clock-hijri-top"></div>
-        <div class="clock-wrap">
-          <div class="clock-digits" id="clock-digits">--:--</div>
-          <div class="clock-ampm" id="clock-ampm"></div>
+        <div class="clock-top-row">
+          <div class="clock-hijri-pill" id="clock-hijri-top"></div>
         </div>
-        <div class="clock-secs" id="clock-secs">--s</div>
-        <div class="clock-date-bottom" id="clock-date"></div>
+        <div class="clock-center">
+          <div class="clock-hm" id="clock-digits">--:--</div>
+          <div class="clock-meridiem-block">
+            <div class="clock-ampm" id="clock-ampm">AM</div>
+            <div class="clock-secs-ring">
+              <svg viewBox="0 0 36 36" class="clock-ring-svg" id="clock-ring-svg">
+                <circle cx="18" cy="18" r="15" class="clock-ring-bg"/>
+                <circle cx="18" cy="18" r="15" class="clock-ring-fg" id="clock-ring-fg"
+                  stroke-dasharray="94.25" stroke-dashoffset="94.25"/>
+              </svg>
+              <span class="clock-secs-num" id="clock-secs">00</span>
+            </div>
+          </div>
+        </div>
+        <div class="clock-date-row" id="clock-date"></div>
       </div>
 
       <div class="next-card">
@@ -974,55 +1199,1307 @@ body{display:flex;justify-content:center;font-family:'Plus Jakarta Sans',sans-se
       </div>
     </div>
 
-    <!-- ════ DHIKR ════ -->
+    <!-- ════ QURAN ════ -->
     <div class="tab-page" id="page-dhikr">
       <div class="header">
-        <span style="font-size:15px;font-weight:700;color:var(--txt);">Adhkar</span>
+        <span style="font-size:15px;font-weight:700;color:var(--txt);">القرآن الكريم</span>
+        <div class="quran-search-btn" onclick="toggleQuranSearch()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        </div>
       </div>
+      <div class="quran-search-bar" id="quran-search-bar" style="display:none;">
+        <input type="text" id="quran-search-input" placeholder="Search surah…" oninput="filterSurahs(this.value)" style="-webkit-user-select:text;user-select:text;">
+      </div>
+      <div class="surah-list" id="surah-list">
+          <div class="surah-card">
+            <div class="surah-num">1</div>
+            <div class="surah-info">
+              <div class="surah-en">Al-Fatihah</div>
+              <div class="surah-meaning">The Opening</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">الفاتحة</div>
+              <div class="surah-verses">7 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">2</div>
+            <div class="surah-info">
+              <div class="surah-en">Al-Baqarah</div>
+              <div class="surah-meaning">The Cow</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">البقرة</div>
+              <div class="surah-verses">286 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">3</div>
+            <div class="surah-info">
+              <div class="surah-en">Ali 'Imran</div>
+              <div class="surah-meaning">Family of Imran</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">آل عمران</div>
+              <div class="surah-verses">200 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">4</div>
+            <div class="surah-info">
+              <div class="surah-en">An-Nisa</div>
+              <div class="surah-meaning">The Women</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">النساء</div>
+              <div class="surah-verses">176 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">5</div>
+            <div class="surah-info">
+              <div class="surah-en">Al-Ma'idah</div>
+              <div class="surah-meaning">The Table Spread</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">المائدة</div>
+              <div class="surah-verses">120 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">6</div>
+            <div class="surah-info">
+              <div class="surah-en">Al-An'am</div>
+              <div class="surah-meaning">The Cattle</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">الأنعام</div>
+              <div class="surah-verses">165 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">7</div>
+            <div class="surah-info">
+              <div class="surah-en">Al-A'raf</div>
+              <div class="surah-meaning">The Heights</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">الأعراف</div>
+              <div class="surah-verses">206 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">8</div>
+            <div class="surah-info">
+              <div class="surah-en">Al-Anfal</div>
+              <div class="surah-meaning">The Spoils of War</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">الأنفال</div>
+              <div class="surah-verses">75 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">9</div>
+            <div class="surah-info">
+              <div class="surah-en">At-Tawbah</div>
+              <div class="surah-meaning">The Repentance</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">التوبة</div>
+              <div class="surah-verses">129 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">10</div>
+            <div class="surah-info">
+              <div class="surah-en">Yunus</div>
+              <div class="surah-meaning">Jonah</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">يونس</div>
+              <div class="surah-verses">109 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">11</div>
+            <div class="surah-info">
+              <div class="surah-en">Hud</div>
+              <div class="surah-meaning">Hud</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">هود</div>
+              <div class="surah-verses">123 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">12</div>
+            <div class="surah-info">
+              <div class="surah-en">Yusuf</div>
+              <div class="surah-meaning">Joseph</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">يوسف</div>
+              <div class="surah-verses">111 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">13</div>
+            <div class="surah-info">
+              <div class="surah-en">Ar-Ra'd</div>
+              <div class="surah-meaning">The Thunder</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">الرعد</div>
+              <div class="surah-verses">43 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">14</div>
+            <div class="surah-info">
+              <div class="surah-en">Ibrahim</div>
+              <div class="surah-meaning">Abraham</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">إبراهيم</div>
+              <div class="surah-verses">52 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">15</div>
+            <div class="surah-info">
+              <div class="surah-en">Al-Hijr</div>
+              <div class="surah-meaning">The Rocky Tract</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">الحجر</div>
+              <div class="surah-verses">99 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">16</div>
+            <div class="surah-info">
+              <div class="surah-en">An-Nahl</div>
+              <div class="surah-meaning">The Bee</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">النحل</div>
+              <div class="surah-verses">128 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">17</div>
+            <div class="surah-info">
+              <div class="surah-en">Al-Isra</div>
+              <div class="surah-meaning">The Night Journey</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">الإسراء</div>
+              <div class="surah-verses">111 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">18</div>
+            <div class="surah-info">
+              <div class="surah-en">Al-Kahf</div>
+              <div class="surah-meaning">The Cave</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">الكهف</div>
+              <div class="surah-verses">110 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">19</div>
+            <div class="surah-info">
+              <div class="surah-en">Maryam</div>
+              <div class="surah-meaning">Mary</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">مريم</div>
+              <div class="surah-verses">98 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">20</div>
+            <div class="surah-info">
+              <div class="surah-en">Ta-Ha</div>
+              <div class="surah-meaning">Ta-Ha</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">طه</div>
+              <div class="surah-verses">135 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">21</div>
+            <div class="surah-info">
+              <div class="surah-en">Al-Anbiya</div>
+              <div class="surah-meaning">The Prophets</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">الأنبياء</div>
+              <div class="surah-verses">112 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">22</div>
+            <div class="surah-info">
+              <div class="surah-en">Al-Hajj</div>
+              <div class="surah-meaning">The Pilgrimage</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">الحج</div>
+              <div class="surah-verses">78 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">23</div>
+            <div class="surah-info">
+              <div class="surah-en">Al-Mu'minun</div>
+              <div class="surah-meaning">The Believers</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">المؤمنون</div>
+              <div class="surah-verses">118 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">24</div>
+            <div class="surah-info">
+              <div class="surah-en">An-Nur</div>
+              <div class="surah-meaning">The Light</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">النور</div>
+              <div class="surah-verses">64 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">25</div>
+            <div class="surah-info">
+              <div class="surah-en">Al-Furqan</div>
+              <div class="surah-meaning">The Criterion</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">الفرقان</div>
+              <div class="surah-verses">77 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">26</div>
+            <div class="surah-info">
+              <div class="surah-en">Ash-Shu'ara</div>
+              <div class="surah-meaning">The Poets</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">الشعراء</div>
+              <div class="surah-verses">227 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">27</div>
+            <div class="surah-info">
+              <div class="surah-en">An-Naml</div>
+              <div class="surah-meaning">The Ant</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">النمل</div>
+              <div class="surah-verses">93 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">28</div>
+            <div class="surah-info">
+              <div class="surah-en">Al-Qasas</div>
+              <div class="surah-meaning">The Stories</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">القصص</div>
+              <div class="surah-verses">88 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">29</div>
+            <div class="surah-info">
+              <div class="surah-en">Al-'Ankabut</div>
+              <div class="surah-meaning">The Spider</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">العنكبوت</div>
+              <div class="surah-verses">69 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">30</div>
+            <div class="surah-info">
+              <div class="surah-en">Ar-Rum</div>
+              <div class="surah-meaning">The Romans</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">الروم</div>
+              <div class="surah-verses">60 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">31</div>
+            <div class="surah-info">
+              <div class="surah-en">Luqman</div>
+              <div class="surah-meaning">Luqman</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">لقمان</div>
+              <div class="surah-verses">34 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">32</div>
+            <div class="surah-info">
+              <div class="surah-en">As-Sajdah</div>
+              <div class="surah-meaning">The Prostration</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">السجدة</div>
+              <div class="surah-verses">30 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">33</div>
+            <div class="surah-info">
+              <div class="surah-en">Al-Ahzab</div>
+              <div class="surah-meaning">The Combined Forces</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">الأحزاب</div>
+              <div class="surah-verses">73 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">34</div>
+            <div class="surah-info">
+              <div class="surah-en">Saba</div>
+              <div class="surah-meaning">Sheba</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">سبأ</div>
+              <div class="surah-verses">54 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">35</div>
+            <div class="surah-info">
+              <div class="surah-en">Fatir</div>
+              <div class="surah-meaning">Originator</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">فاطر</div>
+              <div class="surah-verses">45 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">36</div>
+            <div class="surah-info">
+              <div class="surah-en">Ya-Sin</div>
+              <div class="surah-meaning">Ya Sin</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">يس</div>
+              <div class="surah-verses">83 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">37</div>
+            <div class="surah-info">
+              <div class="surah-en">As-Saffat</div>
+              <div class="surah-meaning">Those Ranged in Ranks</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">الصافات</div>
+              <div class="surah-verses">182 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">38</div>
+            <div class="surah-info">
+              <div class="surah-en">Sad</div>
+              <div class="surah-meaning">The Letter Sad</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">ص</div>
+              <div class="surah-verses">88 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">39</div>
+            <div class="surah-info">
+              <div class="surah-en">Az-Zumar</div>
+              <div class="surah-meaning">The Groups</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">الزمر</div>
+              <div class="surah-verses">75 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">40</div>
+            <div class="surah-info">
+              <div class="surah-en">Ghafir</div>
+              <div class="surah-meaning">The Forgiver</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">غافر</div>
+              <div class="surah-verses">85 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">41</div>
+            <div class="surah-info">
+              <div class="surah-en">Fussilat</div>
+              <div class="surah-meaning">Explained in Detail</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">فصلت</div>
+              <div class="surah-verses">54 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">42</div>
+            <div class="surah-info">
+              <div class="surah-en">Ash-Shura</div>
+              <div class="surah-meaning">The Consultation</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">الشورى</div>
+              <div class="surah-verses">53 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">43</div>
+            <div class="surah-info">
+              <div class="surah-en">Az-Zukhruf</div>
+              <div class="surah-meaning">The Ornaments of Gold</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">الزخرف</div>
+              <div class="surah-verses">89 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">44</div>
+            <div class="surah-info">
+              <div class="surah-en">Ad-Dukhan</div>
+              <div class="surah-meaning">The Smoke</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">الدخان</div>
+              <div class="surah-verses">59 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">45</div>
+            <div class="surah-info">
+              <div class="surah-en">Al-Jathiyah</div>
+              <div class="surah-meaning">The Crouching</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">الجاثية</div>
+              <div class="surah-verses">37 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">46</div>
+            <div class="surah-info">
+              <div class="surah-en">Al-Ahqaf</div>
+              <div class="surah-meaning">The Wind-Curved Sandhills</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">الأحقاف</div>
+              <div class="surah-verses">35 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">47</div>
+            <div class="surah-info">
+              <div class="surah-en">Muhammad</div>
+              <div class="surah-meaning">Muhammad</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">محمد</div>
+              <div class="surah-verses">38 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">48</div>
+            <div class="surah-info">
+              <div class="surah-en">Al-Fath</div>
+              <div class="surah-meaning">The Victory</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">الفتح</div>
+              <div class="surah-verses">29 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">49</div>
+            <div class="surah-info">
+              <div class="surah-en">Al-Hujurat</div>
+              <div class="surah-meaning">The Rooms</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">الحجرات</div>
+              <div class="surah-verses">18 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">50</div>
+            <div class="surah-info">
+              <div class="surah-en">Qaf</div>
+              <div class="surah-meaning">The Letter Qaf</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">ق</div>
+              <div class="surah-verses">45 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">51</div>
+            <div class="surah-info">
+              <div class="surah-en">Adh-Dhariyat</div>
+              <div class="surah-meaning">The Winnowing Winds</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">الذاريات</div>
+              <div class="surah-verses">60 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">52</div>
+            <div class="surah-info">
+              <div class="surah-en">At-Tur</div>
+              <div class="surah-meaning">The Mount</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">الطور</div>
+              <div class="surah-verses">49 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">53</div>
+            <div class="surah-info">
+              <div class="surah-en">An-Najm</div>
+              <div class="surah-meaning">The Star</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">النجم</div>
+              <div class="surah-verses">62 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">54</div>
+            <div class="surah-info">
+              <div class="surah-en">Al-Qamar</div>
+              <div class="surah-meaning">The Moon</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">القمر</div>
+              <div class="surah-verses">55 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">55</div>
+            <div class="surah-info">
+              <div class="surah-en">Ar-Rahman</div>
+              <div class="surah-meaning">The Beneficent</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">الرحمن</div>
+              <div class="surah-verses">78 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">56</div>
+            <div class="surah-info">
+              <div class="surah-en">Al-Waqi'ah</div>
+              <div class="surah-meaning">The Inevitable</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">الواقعة</div>
+              <div class="surah-verses">96 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">57</div>
+            <div class="surah-info">
+              <div class="surah-en">Al-Hadid</div>
+              <div class="surah-meaning">The Iron</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">الحديد</div>
+              <div class="surah-verses">29 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">58</div>
+            <div class="surah-info">
+              <div class="surah-en">Al-Mujadila</div>
+              <div class="surah-meaning">The Pleading Woman</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">المجادلة</div>
+              <div class="surah-verses">22 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">59</div>
+            <div class="surah-info">
+              <div class="surah-en">Al-Hashr</div>
+              <div class="surah-meaning">The Exile</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">الحشر</div>
+              <div class="surah-verses">24 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">60</div>
+            <div class="surah-info">
+              <div class="surah-en">Al-Mumtahanah</div>
+              <div class="surah-meaning">She that is to be Examined</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">الممتحنة</div>
+              <div class="surah-verses">13 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">61</div>
+            <div class="surah-info">
+              <div class="surah-en">As-Saf</div>
+              <div class="surah-meaning">The Ranks</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">الصف</div>
+              <div class="surah-verses">14 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">62</div>
+            <div class="surah-info">
+              <div class="surah-en">Al-Jumu'ah</div>
+              <div class="surah-meaning">The Congregation</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">الجمعة</div>
+              <div class="surah-verses">11 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">63</div>
+            <div class="surah-info">
+              <div class="surah-en">Al-Munafiqun</div>
+              <div class="surah-meaning">The Hypocrites</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">المنافقون</div>
+              <div class="surah-verses">11 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">64</div>
+            <div class="surah-info">
+              <div class="surah-en">At-Taghabun</div>
+              <div class="surah-meaning">The Mutual Disillusion</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">التغابن</div>
+              <div class="surah-verses">18 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">65</div>
+            <div class="surah-info">
+              <div class="surah-en">At-Talaq</div>
+              <div class="surah-meaning">The Divorce</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">الطلاق</div>
+              <div class="surah-verses">12 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">66</div>
+            <div class="surah-info">
+              <div class="surah-en">At-Tahrim</div>
+              <div class="surah-meaning">The Prohibition</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">التحريم</div>
+              <div class="surah-verses">12 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">67</div>
+            <div class="surah-info">
+              <div class="surah-en">Al-Mulk</div>
+              <div class="surah-meaning">The Sovereignty</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">الملك</div>
+              <div class="surah-verses">30 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">68</div>
+            <div class="surah-info">
+              <div class="surah-en">Al-Qalam</div>
+              <div class="surah-meaning">The Pen</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">القلم</div>
+              <div class="surah-verses">52 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">69</div>
+            <div class="surah-info">
+              <div class="surah-en">Al-Haqqah</div>
+              <div class="surah-meaning">The Reality</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">الحاقة</div>
+              <div class="surah-verses">52 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">70</div>
+            <div class="surah-info">
+              <div class="surah-en">Al-Ma'arij</div>
+              <div class="surah-meaning">The Ascending Stairways</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">المعارج</div>
+              <div class="surah-verses">44 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">71</div>
+            <div class="surah-info">
+              <div class="surah-en">Nuh</div>
+              <div class="surah-meaning">Noah</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">نوح</div>
+              <div class="surah-verses">28 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">72</div>
+            <div class="surah-info">
+              <div class="surah-en">Al-Jinn</div>
+              <div class="surah-meaning">The Jinn</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">الجن</div>
+              <div class="surah-verses">28 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">73</div>
+            <div class="surah-info">
+              <div class="surah-en">Al-Muzzammil</div>
+              <div class="surah-meaning">The Enshrouded One</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">المزمل</div>
+              <div class="surah-verses">20 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">74</div>
+            <div class="surah-info">
+              <div class="surah-en">Al-Muddaththir</div>
+              <div class="surah-meaning">The Cloaked One</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">المدثر</div>
+              <div class="surah-verses">56 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">75</div>
+            <div class="surah-info">
+              <div class="surah-en">Al-Qiyamah</div>
+              <div class="surah-meaning">The Resurrection</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">القيامة</div>
+              <div class="surah-verses">40 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">76</div>
+            <div class="surah-info">
+              <div class="surah-en">Al-Insan</div>
+              <div class="surah-meaning">The Human</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">الإنسان</div>
+              <div class="surah-verses">31 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">77</div>
+            <div class="surah-info">
+              <div class="surah-en">Al-Mursalat</div>
+              <div class="surah-meaning">The Emissaries</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">المرسلات</div>
+              <div class="surah-verses">50 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">78</div>
+            <div class="surah-info">
+              <div class="surah-en">An-Naba</div>
+              <div class="surah-meaning">The Tidings</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">النبأ</div>
+              <div class="surah-verses">40 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">79</div>
+            <div class="surah-info">
+              <div class="surah-en">An-Nazi'at</div>
+              <div class="surah-meaning">Those who drag forth</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">النازعات</div>
+              <div class="surah-verses">46 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">80</div>
+            <div class="surah-info">
+              <div class="surah-en">Abasa</div>
+              <div class="surah-meaning">He Frowned</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">عبس</div>
+              <div class="surah-verses">42 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">81</div>
+            <div class="surah-info">
+              <div class="surah-en">At-Takwir</div>
+              <div class="surah-meaning">The Overthrowing</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">التكوير</div>
+              <div class="surah-verses">29 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">82</div>
+            <div class="surah-info">
+              <div class="surah-en">Al-Infitar</div>
+              <div class="surah-meaning">The Cleaving</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">الانفطار</div>
+              <div class="surah-verses">19 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">83</div>
+            <div class="surah-info">
+              <div class="surah-en">Al-Mutaffifin</div>
+              <div class="surah-meaning">The Defrauding</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">المطففين</div>
+              <div class="surah-verses">36 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">84</div>
+            <div class="surah-info">
+              <div class="surah-en">Al-Inshiqaq</div>
+              <div class="surah-meaning">The Sundering</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">الانشقاق</div>
+              <div class="surah-verses">25 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">85</div>
+            <div class="surah-info">
+              <div class="surah-en">Al-Buruj</div>
+              <div class="surah-meaning">The Mansions of the Stars</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">البروج</div>
+              <div class="surah-verses">22 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">86</div>
+            <div class="surah-info">
+              <div class="surah-en">At-Tariq</div>
+              <div class="surah-meaning">The Morning Star</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">الطارق</div>
+              <div class="surah-verses">17 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">87</div>
+            <div class="surah-info">
+              <div class="surah-en">Al-A'la</div>
+              <div class="surah-meaning">The Most High</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">الأعلى</div>
+              <div class="surah-verses">19 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">88</div>
+            <div class="surah-info">
+              <div class="surah-en">Al-Ghashiyah</div>
+              <div class="surah-meaning">The Overwhelming</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">الغاشية</div>
+              <div class="surah-verses">26 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">89</div>
+            <div class="surah-info">
+              <div class="surah-en">Al-Fajr</div>
+              <div class="surah-meaning">The Dawn</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">الفجر</div>
+              <div class="surah-verses">30 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">90</div>
+            <div class="surah-info">
+              <div class="surah-en">Al-Balad</div>
+              <div class="surah-meaning">The City</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">البلد</div>
+              <div class="surah-verses">20 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">91</div>
+            <div class="surah-info">
+              <div class="surah-en">Ash-Shams</div>
+              <div class="surah-meaning">The Sun</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">الشمس</div>
+              <div class="surah-verses">15 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">92</div>
+            <div class="surah-info">
+              <div class="surah-en">Al-Layl</div>
+              <div class="surah-meaning">The Night</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">الليل</div>
+              <div class="surah-verses">21 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">93</div>
+            <div class="surah-info">
+              <div class="surah-en">Ad-Duha</div>
+              <div class="surah-meaning">The Morning Hours</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">الضحى</div>
+              <div class="surah-verses">11 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">94</div>
+            <div class="surah-info">
+              <div class="surah-en">Ash-Sharh</div>
+              <div class="surah-meaning">The Relief</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">الشرح</div>
+              <div class="surah-verses">8 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">95</div>
+            <div class="surah-info">
+              <div class="surah-en">At-Tin</div>
+              <div class="surah-meaning">The Fig</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">التين</div>
+              <div class="surah-verses">8 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">96</div>
+            <div class="surah-info">
+              <div class="surah-en">Al-'Alaq</div>
+              <div class="surah-meaning">The Clot</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">العلق</div>
+              <div class="surah-verses">19 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">97</div>
+            <div class="surah-info">
+              <div class="surah-en">Al-Qadr</div>
+              <div class="surah-meaning">The Power</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">القدر</div>
+              <div class="surah-verses">5 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">98</div>
+            <div class="surah-info">
+              <div class="surah-en">Al-Bayyinah</div>
+              <div class="surah-meaning">The Clear Proof</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">البينة</div>
+              <div class="surah-verses">8 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">99</div>
+            <div class="surah-info">
+              <div class="surah-en">Az-Zalzalah</div>
+              <div class="surah-meaning">The Earthquake</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">الزلزلة</div>
+              <div class="surah-verses">8 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">100</div>
+            <div class="surah-info">
+              <div class="surah-en">Al-'Adiyat</div>
+              <div class="surah-meaning">The Coursers</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">العاديات</div>
+              <div class="surah-verses">11 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">101</div>
+            <div class="surah-info">
+              <div class="surah-en">Al-Qari'ah</div>
+              <div class="surah-meaning">The Calamity</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">القارعة</div>
+              <div class="surah-verses">11 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">102</div>
+            <div class="surah-info">
+              <div class="surah-en">At-Takathur</div>
+              <div class="surah-meaning">The Rivalry in World Increase</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">التكاثر</div>
+              <div class="surah-verses">8 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">103</div>
+            <div class="surah-info">
+              <div class="surah-en">Al-'Asr</div>
+              <div class="surah-meaning">The Declining Day</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">العصر</div>
+              <div class="surah-verses">3 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">104</div>
+            <div class="surah-info">
+              <div class="surah-en">Al-Humazah</div>
+              <div class="surah-meaning">The Traducer</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">الهمزة</div>
+              <div class="surah-verses">9 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">105</div>
+            <div class="surah-info">
+              <div class="surah-en">Al-Fil</div>
+              <div class="surah-meaning">The Elephant</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">الفيل</div>
+              <div class="surah-verses">5 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">106</div>
+            <div class="surah-info">
+              <div class="surah-en">Quraysh</div>
+              <div class="surah-meaning">Quraysh</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">قريش</div>
+              <div class="surah-verses">4 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">107</div>
+            <div class="surah-info">
+              <div class="surah-en">Al-Ma'un</div>
+              <div class="surah-meaning">The Small Kindnesses</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">الماعون</div>
+              <div class="surah-verses">7 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">108</div>
+            <div class="surah-info">
+              <div class="surah-en">Al-Kawthar</div>
+              <div class="surah-meaning">The Abundance</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">الكوثر</div>
+              <div class="surah-verses">3 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">109</div>
+            <div class="surah-info">
+              <div class="surah-en">Al-Kafirun</div>
+              <div class="surah-meaning">The Disbelievers</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">الكافرون</div>
+              <div class="surah-verses">6 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">110</div>
+            <div class="surah-info">
+              <div class="surah-en">An-Nasr</div>
+              <div class="surah-meaning">The Divine Support</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">النصر</div>
+              <div class="surah-verses">3 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">111</div>
+            <div class="surah-info">
+              <div class="surah-en">Al-Masad</div>
+              <div class="surah-meaning">The Palm Fibre</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">المسد</div>
+              <div class="surah-verses">5 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">112</div>
+            <div class="surah-info">
+              <div class="surah-en">Al-Ikhlas</div>
+              <div class="surah-meaning">The Sincerity</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">الإخلاص</div>
+              <div class="surah-verses">4 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">113</div>
+            <div class="surah-info">
+              <div class="surah-en">Al-Falaq</div>
+              <div class="surah-meaning">The Daybreak</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">الفلق</div>
+              <div class="surah-verses">5 verses</div>
+            </div>
+          </div>
+          <div class="surah-card">
+            <div class="surah-num">114</div>
+            <div class="surah-info">
+              <div class="surah-en">An-Nas</div>
+              <div class="surah-meaning">Mankind</div>
+            </div>
+            <div class="surah-right">
+              <div class="surah-ar">الناس</div>
+              <div class="surah-verses">6 verses</div>
+            </div>
+          </div>
+      </div>
+
+      <!-- Dhikr List View -->
       <div id="dhikr-list-view">
-        <div class="cat-bar">
-          <div class="cat-pill active" onclick="switchCat('morning',this)">Morning</div>
-          <div class="cat-pill" onclick="switchCat('evening',this)">Evening</div>
-          <div class="cat-pill" onclick="switchCat('general',this)">General</div>
+        <div style="padding:0 var(--px) 14px;">
+          <div class="dhikr-cat-pills">
+            <div class="cat-pill active" onclick="switchDhikrCat(event,'morning')">Morning</div>
+            <div class="cat-pill" onclick="switchDhikrCat(event,'evening')">Evening</div>
+            <div class="cat-pill" onclick="switchDhikrCat(event,'general')">General</div>
+          </div>
         </div>
         <div class="dhikr-cards" id="dhikr-cards"></div>
       </div>
+
+      <!-- Counter View -->
       <div id="counter-view">
-        <div class="counter-back-btn" onclick="backToDhikrList()">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
-          Back
-        </div>
+        <div class="counter-back-btn" onclick="backToDhikrList()">← Back to Dhikr</div>
         <div class="counter-dhikr-card">
-          <div class="counter-arabic" id="counter-arabic-text"></div>
-          <div class="counter-trans" id="counter-trans-text"></div>
-        </div>
-        <div class="circular-track">
-          <svg viewBox="0 0 160 160" width="160" height="160">
-            <defs>
-              <linearGradient id="goldGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#E8B832"/>
-                <stop offset="100%" stop-color="#C8941A"/>
-              </linearGradient>
-            </defs>
-            <circle class="c-bg" cx="80" cy="80" r="70"/>
-            <circle class="c-fg" cx="80" cy="80" r="70" id="c-fg-el" stroke-dasharray="439.82" stroke-dashoffset="439.82"/>
-          </svg>
-          <div class="counter-center">
-            <div class="counter-center-num" id="counter-center-num">0</div>
-            <div class="counter-center-of" id="counter-center-of">of 33</div>
+          <div class="counter-arabic" id="counter-arabic-text">—</div>
+          <div class="counter-trans" id="counter-trans-text">—</div>
+          <div class="circular-track">
+            <svg viewBox="0 0 160 160" style="width:100%;height:100%;">
+              <circle cx="80" cy="80" r="70" class="c-bg"/>
+              <circle cx="80" cy="80" r="70" class="c-fg" id="counter-circle-fg" style="stroke-dasharray:439.82;stroke-dashoffset:439.82;"/>
+            </svg>
+            <div class="counter-center-num" id="counter-num">0</div>
           </div>
+          <div class="counter-target-text" id="counter-target">Target: 33</div>
         </div>
-        <div class="tap-btn" onclick="tapDhikr()">
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+        <div class="counter-tap-area" onclick="tapDhikr()">
+          <div class="counter-tap-text">TAP to count</div>
         </div>
-        <div class="counter-actions">
-          <div class="cact-btn" onclick="resetDhikr()">↺ Reset</div>
-          <div class="cact-btn" onclick="backToDhikrList()">Done</div>
-        </div>
+        <div class="counter-reset-btn" onclick="resetDhikrCounter()">Reset Count</div>
       </div>
     </div>
-
-    <!-- ════ SETTINGS ════ -->
     <div class="tab-page" id="page-settings">
       <div class="header">
         <span style="font-size:15px;font-weight:700;color:var(--txt);">Settings</span>
@@ -1033,19 +2510,15 @@ body{display:flex;justify-content:center;font-family:'Plus Jakarta Sans',sans-se
           <div class="theme-row">
             <div class="theme-tile active" id="sw-midnight" onclick="setTheme('midnight')">
               <div class="theme-swatch sw-midnight"></div>
-              <div class="theme-label">Midnight</div>
+              <div class="theme-label">Abyss</div>
             </div>
-            <div class="theme-tile" id="sw-ivory" onclick="setTheme('ivory')">
-              <div class="theme-swatch sw-ivory"></div>
-              <div class="theme-label">Ivory</div>
+            <div class="theme-tile" id="sw-white" onclick="setTheme('white')">
+              <div class="theme-swatch sw-white"></div>
+              <div class="theme-label">Pearl</div>
             </div>
-            <div class="theme-tile" id="sw-dusk" onclick="setTheme('dusk')">
-              <div class="theme-swatch sw-dusk"></div>
-              <div class="theme-label">Dusk</div>
-            </div>
-            <div class="theme-tile" id="sw-sage" onclick="setTheme('sage')">
-              <div class="theme-swatch sw-sage"></div>
-              <div class="theme-label">Sage</div>
+            <div class="theme-tile" id="sw-warm" onclick="setTheme('warm')">
+              <div class="theme-swatch sw-warm"></div>
+              <div class="theme-label">Ember</div>
             </div>
           </div>
         </div>
@@ -1108,9 +2581,25 @@ body{display:flex;justify-content:center;font-family:'Plus Jakarta Sans',sans-se
           </div>
         </div>
 
-        <div class="settings-group-label">Per-Prayer Azan</div>
+        <div class="settings-group-label">Advanced</div>
         <div class="settings-card">
-          <div class="settings-per-prayer" id="per-prayer-toggles"></div>
+          <div class="settings-trigger-btn" onclick="openSettingsSheet('per-prayer')">
+            <div class="stb-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/><line x1="12" y1="2" x2="12" y2="4"/></svg></div>
+            <div class="stb-text">
+              <div class="stb-label">Per-Prayer Alerts</div>
+              <div class="stb-sub">Choose which prayers trigger azan</div>
+            </div>
+            <svg class="stb-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          </div>
+          <div style="border-top:1px solid var(--border);"></div>
+          <div class="settings-trigger-btn" onclick="openSettingsSheet('iqama')">
+            <div class="stb-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+            <div class="stb-text">
+              <div class="stb-label">Custom Iqama Timing</div>
+              <div class="stb-sub" id="iqama-summary-sub">Fajr 15 · Dhuhr 12 · Asr 12 · Maghrib 8 · Isha 10</div>
+            </div>
+            <svg class="stb-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          </div>
         </div>
 
         <div class="settings-group-label">Calculation</div>
@@ -1161,8 +2650,8 @@ body{display:flex;justify-content:center;font-family:'Plus Jakarta Sans',sans-se
         <span class="nav-lbl">Azan</span>
       </div>
       <div class="nav-item" id="nav-dhikr" onclick="switchTab('dhikr')">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20a6 6 0 0 0-12 0"/><circle cx="12" cy="10" r="4"/><circle cx="12" cy="21" r="1"/></svg>
-        <span class="nav-lbl">Dhikr</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+        <span class="nav-lbl">Quran</span>
       </div>
       <div class="nav-item" id="nav-settings" onclick="switchTab('settings')">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
@@ -1203,10 +2692,11 @@ const PAT_DARK_B64 = 'UklGRpJmAABXRUJQVlA4IIZmAABwAgGdASoYAfIAPl0ijUUjoiEZ7Q68OA
 const PAT_LIGHT_B64 = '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';
 
 function applyPatternTheme(t) {
-  const isDark = (t === 'midnight' || t === 'dusk' || t === 'sage');
+  const isDark = (t === 'midnight' || t === 'warm');
   const b64 = isDark ? PAT_DARK_B64 : PAT_LIGHT_B64;
   const src = `url('data:image/webp;base64,${b64}')`;
-  document.getElementById('pattern-bg').style.backgroundImage = src;
+  const pb=document.getElementById('pattern-bg');
+  if(pb) pb.style.backgroundImage = src;
   document.documentElement.style.setProperty('--pattern-src', src);
 }
 
@@ -1293,8 +2783,81 @@ function calcQibla(lat,lng){
 // ═══════════════════════════════════════════════════════
 //  HIJRI DATE
 // ═══════════════════════════════════════════════════════
-function toHijri(date){
-  const MONTHS=['Muharram','Safar','Rabi al-Awwal','Rabi al-Thani','Jumada al-Ula','Jumada al-Akhira','Rajab',"Sha'ban",'Ramadan','Shawwal','Dhu al-Qadah','Dhu al-Hijjah'];
+
+// ═══════════════════════════════════════════════════════
+//  HIJRI DATE — AlAdhan API with 1-day cache
+//  API: https://aladhan.api.islamic.network/v1/gToH
+// ═══════════════════════════════════════════════════════
+let _hijriCache = {};   // { 'YYYY-MM-DD': 'Day Month Year AH' }
+let _hijriFetching = false;
+
+function gregorianKey(d){
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+
+// Hardcoded anchor: 5 April 2026 = 18 Shawwal 1447
+const HIJRI_ANCHOR = {'2026-04-05': JSON.stringify({ar:'١٨ شَوَّال ١٤٤٧',en:'18 Shawwal 1447 AH',day:'18',monthEn:'Shawwal',monthAr:'شَوَّال',year:'1447'})};
+
+async function fetchHijriDate(date){
+  const key=gregorianKey(date);
+  if(HIJRI_ANCHOR[key]){_hijriCache[key]=HIJRI_ANCHOR[key];return HIJRI_ANCHOR[key];}
+  // Check memory cache
+  if(_hijriCache[key]) return _hijriCache[key];
+  // Check localStorage cache
+  try{
+    const cached=JSON.parse(localStorage.getItem('hijri-cache')||'{}');
+    if(cached[key]){_hijriCache[key]=cached[key];return cached[key];}
+  }catch(e){}
+  
+  if(_hijriFetching) return null;
+  _hijriFetching=true;
+  
+  try{
+    const d=date.getDate(),m=date.getMonth()+1,y=date.getFullYear();
+    const url=`https://api.aladhan.com/v1/gToH/${String(d).padStart(2,'0')}-${String(m).padStart(2,'0')}-${y}`;
+    const res=await fetch(url,{signal:AbortSignal.timeout(5000)});
+    if(!res.ok) throw new Error('API error');
+    const data=await res.json();
+    if(data.code===200&&data.data?.hijri){
+      const h=data.data.hijri;
+      const formatted=`${h.day} ${h.month.en} ${h.year} AH`;
+      const formattedAr=`${h.day} ${h.month.ar} ${h.year}`;
+      const result={en:formatted,ar:formattedAr,
+        day:h.day,monthEn:h.month.en,monthAr:h.month.ar,year:h.year};
+      const resultStr=JSON.stringify(result);
+      _hijriCache[key]=resultStr;
+      // Persist to localStorage
+      try{
+        const cached=JSON.parse(localStorage.getItem('hijri-cache')||'{}');
+        // Keep only last 7 days
+        const keys=Object.keys(cached).sort();
+        while(keys.length>=7){delete cached[keys.shift()];}
+        cached[key]=resultStr;
+        localStorage.setItem('hijri-cache',JSON.stringify(cached));
+      }catch(e){}
+      _hijriFetching=false;
+      return resultStr;
+    }
+  }catch(e){
+    console.warn('Hijri API failed, using local calc:',e.message);
+  }
+  _hijriFetching=false;
+  return null;
+}
+
+// Format hijri for display: "١٨ شوال ١٤٤٧" style
+function formatHijriDisplay(raw){
+  try{
+    const obj=JSON.parse(raw);
+    return {ar:`${obj.day} ${obj.monthAr} ${obj.year}`,en:`${obj.day} ${obj.monthEn} ${obj.year} AH`};
+  }catch(e){}
+  return {ar:raw,en:raw};
+}
+
+// Local fallback (existing toHijri)
+function toHijriLocal(date){
+  const MONTHS_H=['Muharram','Safar','Rabi al-Awwal','Rabi al-Thani','Jumada al-Ula','Jumada al-Akhira','Rajab',"Sha'ban",'Ramadan','Shawwal','Dhu al-Qadah','Dhu al-Hijjah'];
+  const MONTHS_AR=['مُحَرَّم','صَفَر','رَبِيعُ الأَوَّل','رَبِيعُ الآخِر','جُمَادَى الأُولَى','جُمَادَى الآخِرَة','رَجَب','شَعْبَان','رَمَضَان','شَوَّال','ذُو القَعْدَة','ذُو الحِجَّة'];
   const jd=Math.floor(date.getTime()/86400000)+2440588;
   const l=jd-1948440+10632,n=Math.floor((l-1)/10631),ll=l-10631*n+354;
   const j=Math.floor((10985-ll)/5965)||Math.floor((10985-ll)/5966);
@@ -1305,8 +2868,33 @@ function toHijri(date){
   let hD=l2-Math.floor(29.5001*(hM-1));
   if(hD<1){hM--;hD=30;}
   hY+=Math.floor((hM-1)/12);hM=((hM-1)%12)+1;
-  return `${hD} ${MONTHS[hM-1]} ${hY} AH`;
+  return {ar:`${hD} ${MONTHS_AR[hM-1]} ${hY}`,en:`${hD} ${MONTHS_H[hM-1]} ${hY} AH`};
 }
+
+// Update hijri display elements
+async function updateHijriDisplay(date){
+  const raw=await fetchHijriDate(date);
+  let hijri;
+  if(raw) hijri=formatHijriDisplay(raw);
+  else hijri=toHijriLocal(date);
+  
+  // Main clock hero (Arabic)
+  const topEl=$('clock-hijri-top');
+  if(topEl) topEl.textContent=hijri.ar;
+  
+  // Azan page hijri
+  const azanHijri=$('azan-hijri-date');
+  if(azanHijri) azanHijri.textContent=hijri.en;
+  
+  // Azan page greg date
+  const gregEl=$('azan-greg-date');
+  if(gregEl){
+    const MONTHS_EN_A=['January','February','March','April','May','June','July','August','September','October','November','December'];
+    const DAYS_EN_A=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+    gregEl.textContent=DAYS_EN_A[date.getDay()]+', '+MONTHS_EN_A[date.getMonth()]+' '+date.getDate()+', '+date.getFullYear();
+  }
+}
+
 
 // ═══════════════════════════════════════════════════════
 //  APP STATE
@@ -1326,6 +2914,9 @@ let S={
   azanPerPrayer:{           // per-prayer toggles
     Fajr:true,Dhuhr:true,Asr:true,Maghrib:true,Isha:true,Sunrise:false
   },
+  iqamaOffset:{             // minutes after azan
+    Fajr:15,Dhuhr:12,Asr:12,Maghrib:8,Isha:10
+  },
   _scheduledAzans:{},       // track scheduled timeouts
 };
 const $=id=>document.getElementById(id);
@@ -1338,6 +2929,7 @@ function load(){
       if(d[k]!==undefined)S[k]=d[k];
     });
     if(d.azanPerPrayer) Object.assign(S.azanPerPrayer,d.azanPerPrayer);
+    if(d.iqamaOffset) Object.assign(S.iqamaOffset,d.iqamaOffset);
   }catch(e){}
   S.notifPermission=('Notification' in window)?Notification.permission:'denied';
 }
@@ -1347,7 +2939,8 @@ function save(){
     checked:S.checked,weekly:S.weekly,notifEnabled:S.notifEnabled,
     azanSound:S.azanSound,azanSoundType:S.azanSoundType,
     azanVibrate:S.azanVibrate,azanBanner:S.azanBanner,
-    azanIqamaAlert:S.azanIqamaAlert,azanPerPrayer:S.azanPerPrayer
+    azanIqamaAlert:S.azanIqamaAlert,azanPerPrayer:S.azanPerPrayer,
+    iqamaOffset:S.iqamaOffset
   }));
 }
 
@@ -1357,21 +2950,23 @@ function islandMeta(){return ATOLLS_META[S.atollIdx].islands[S.islandIdx];}
 // ═══════════════════════════════════════════════════════
 //  THEME
 // ═══════════════════════════════════════════════════════
-const THEMES=['midnight','ivory','dusk','sage'];
+const THEMES=['midnight','white','warm'];
 const THEME_ICONS={
-  midnight:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>',
-  ivory:'<path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10"/>',
-  dusk:'<path d="M12 10V2"/><path d="m4.93 10.93 1.41 1.41"/><path d="M2 18h2"/><path d="M20 18h2"/><path d="m19.07 10.93-1.41 1.41"/><path d="M22 22H2"/><path d="m16 6-4 4-4-4"/>',
-  sage:'<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>'
+  midnight:'<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+  white:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>',
+  warm:'<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>'
 };
 
 function applyTheme(t){
+  // Migrate old theme names
+  if(t==='ivory'||t==='light') t='white';
+  if(t==='dusk'||t==='sage') t='warm';
   S.theme=t;
   const shell=$('shell');
   shell.className='';
   if(t!=='midnight') shell.classList.add(t);
   THEMES.forEach(x=>$('sw-'+x)?.classList.toggle('active',x===t));
-  $('theme-icon').innerHTML=THEME_ICONS[t];
+  const icon=$('theme-icon');if(icon)icon.innerHTML=THEME_ICONS[t]||THEME_ICONS.midnight;
   applyPatternTheme(t);
   save();
 }
@@ -1390,14 +2985,14 @@ function tickClock(){
   const h12=h%12||12;
   $('clock-digits').textContent=(h12<10?'0':'')+h12+':'+(m<10?'0':'')+m;
   $('clock-ampm').textContent=h>=12?'PM':'AM';
-  $('clock-secs').textContent=(s<10?'0':'')+s+'s';
+  $('clock-secs').textContent=(s<10?'0':'')+s;
+  // Seconds ring: circumference=94.25, offset counts down
+  const ringEl=$('clock-ring-fg');
+  if(ringEl) ringEl.setAttribute('stroke-dashoffset',(94.25*(1-s/60)).toFixed(2));
   if(!$('clock-hijri-top').textContent||s===0){
-    try{
-      const hijri=toHijri(n);
-      $('clock-hijri-top').textContent=hijri;
-      const dateEl=$('clock-date');
-      if(dateEl) dateEl.textContent=DAYS_EN[n.getDay()]+', '+MONTHS_EN[n.getMonth()]+' '+n.getDate()+', '+n.getFullYear();
-    }catch(e){}
+    const dateEl=$('clock-date');
+    if(dateEl) dateEl.textContent=DAYS_EN[n.getDay()]+', '+MONTHS_EN[n.getMonth()]+' '+n.getDate()+', '+n.getFullYear();
+    updateHijriDisplay(n); // async — fetches from API
   }
   updateNextPrayer(n);
   if(s===0) recalc();
@@ -1720,7 +3315,9 @@ function switchCat(cat,el){
 }
 function renderDhikrCards(){
   const items=DHIKR[S.dhikrCat]||[];
-  const c=$('dhikr-cards');c.innerHTML='';
+  const c=$('dhikr-cards');
+  if(!c) return; // Guard against missing element
+  c.innerHTML='';
   items.forEach((d,i)=>{
     c.innerHTML+=`<div class="dhikr-card" onclick="openDhikrCounter(${i})">
       <div class="dhikr-arabic">${d.arabic}</div>
@@ -1732,35 +3329,48 @@ function renderDhikrCards(){
 let counterTarget=33;
 function openDhikrCounter(i){
   const d=DHIKR[S.dhikrCat][i];
+  if(!d) return;
   S.activeDhikrIdx=i;S.counterVal=0;counterTarget=d.count;
-  $('counter-arabic-text').textContent=d.arabic;
-  $('counter-trans-text').textContent=d.trans;
+  const arabic=$('counter-arabic-text'), trans=$('counter-trans-text');
+  if(arabic) arabic.textContent=d.arabic;
+  if(trans) trans.textContent=d.trans;
   updateCounterUI();
-  $('dhikr-list-view').style.display='none';
-  $('counter-view').classList.add('visible');
-  $('counter-view').style.display='flex';
+  const listView=$('dhikr-list-view'), counterView=$('counter-view');
+  if(listView) listView.style.display='none';
+  if(counterView) {
+    counterView.classList.add('visible');
+    counterView.style.display='flex';
+  }
 }
 function backToDhikrList(){
-  $('counter-view').classList.remove('visible');
-  $('counter-view').style.display='none';
-  $('dhikr-list-view').style.display='block';
+  const counterView=$('counter-view'), listView=$('dhikr-list-view');
+  if(counterView) {
+    counterView.classList.remove('visible');
+    counterView.style.display='none';
+  }
+  if(listView) listView.style.display='block';
   S.activeDhikrIdx=null;
 }
 function tapDhikr(){
   S.counterVal++;
   if(navigator.vibrate)navigator.vibrate(12);
   if(S.counterVal===counterTarget){
-    document.querySelector('.tap-btn').classList.add('set-complete-flash');
-    setTimeout(()=>document.querySelector('.tap-btn').classList.remove('set-complete-flash'),500);
+    const tapArea=document.querySelector('.counter-tap-area');
+    if(tapArea){
+      tapArea.classList.add('set-complete-flash');
+      setTimeout(()=>tapArea.classList.remove('set-complete-flash'),500);
+    }
   }
   updateCounterUI();
 }
-function resetDhikr(){S.counterVal=0;updateCounterUI();}
+function resetDhikrCounter(){S.counterVal=0;updateCounterUI();}
 function updateCounterUI(){
-  $('counter-center-num').textContent=S.counterVal;
-  $('counter-center-of').textContent='of '+counterTarget;
+  const num=$('counter-num'), target=$('counter-target');
+  if(num) num.textContent=S.counterVal;
+  if(target) target.textContent='Target: '+counterTarget;
   const circ=2*Math.PI*70,pct=Math.min(1,S.counterVal/counterTarget);
-  $('c-fg-el').setAttribute('stroke-dashoffset',circ*(1-pct));
+  const fg=$('counter-circle-fg');
+  if(fg) fg.setAttribute('stroke-dashoffset',circ*(1-pct));
 }
 
 // ═══════════════════════════════════════════════════════
@@ -1790,9 +3400,9 @@ function scheduleAllPrayerNotifs(){
 //  AZAN DISPLAY PAGE
 //  Iqama offsets (minutes after azan): standard Maldives
 // ═══════════════════════════════════════════════════════
-const IQAMA_OFFSET = {
-  Fajr: 20, Sunrise: 0, Dhuhr: 15, Asr: 15, Maghrib: 5, Isha: 15
-};
+// Iqama offsets now come from S.iqamaOffset (user-configurable)
+// Defaults: Fajr=15, Dhuhr=12, Asr=12, Maghrib=8, Isha=10
+function getIqamaOffset(name){return S.iqamaOffset[name]||0;}
 
 // Dhivehi prayer names for azan page
 const AZAN_DV = {
@@ -1852,7 +3462,7 @@ function renderAzanPage() {
   const nameEl = $('azan-next-name');
   if (nameEl) nameEl.textContent = nextP.name;
 
-  const iqOff = IQAMA_OFFSET[nextP.name] || 10;
+  const iqOff = getIqamaOffset(nextP.name);
   const iqEl = $('azan-iqama-after');
   if (iqEl) iqEl.textContent = iqOff + ' min';
 
@@ -1883,7 +3493,7 @@ function renderAzanPage() {
     const isNow = !passed && i > 0 && S.prayers[i-1].mins <= nowM;
     const isNextP = p.name === nextP.name;
 
-    const iq = IQAMA_OFFSET[p.name] || 0;
+    const iq = getIqamaOffset(p.name);
     const iqMins = p.mins + iq;
     const iqStr = iq > 0 ? minsToStr(iqMins) : '—';
 
@@ -1914,12 +3524,42 @@ function renderAzanPage() {
 
 // Override switchTab to call renderAzanPage on azan tab
 const _origSwitchTab = switchTab;
+const TAB_ORDER=['home','qibla','azan','dhikr','settings'];
 function switchTab(t) {
-  S.tab = t;
-  document.querySelectorAll('.tab-page').forEach(el => el.classList.toggle('active', el.id === 'page-'+t));
-  ['home','qibla','azan','dhikr','settings'].forEach(x => $('nav-'+x)?.classList.toggle('active', x===t));
-  if (t === 'azan') renderAzanPage();
-  if (t === 'dhikr' && S.activeDhikrIdx === null) renderDhikrCards();
+  if(S.tab===t) return;
+  const prevTab=S.tab;
+  S.tab=t;
+  
+  // Determine direction
+  const prevIdx=TAB_ORDER.indexOf(prevTab);
+  const nextIdx=TAB_ORDER.indexOf(t);
+  const goRight=nextIdx>prevIdx;
+  
+  const prevEl=$('page-'+prevTab);
+  const nextEl=$('page-'+t);
+  
+  if(prevEl){
+    prevEl.style.transform=goRight?'translateX(-18px)':'translateX(18px)';
+    prevEl.style.opacity='0';
+    prevEl.style.pointerEvents='none';
+    setTimeout(()=>{prevEl.classList.remove('active');prevEl.style.transform='';prevEl.style.opacity='';prevEl.style.pointerEvents='';},320);
+  }
+  if(nextEl){
+    nextEl.style.display='block';
+    nextEl.style.transform=goRight?'translateX(18px)':'translateX(-18px)';
+    nextEl.style.opacity='0';
+    nextEl.style.pointerEvents='none';
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      nextEl.classList.add('active');
+      nextEl.style.transform='';
+      nextEl.style.opacity='';
+      nextEl.style.pointerEvents='';
+    }));
+  }
+  
+  ['home','qibla','azan','dhikr','settings'].forEach(x=>$('nav-'+x)?.classList.toggle('active',x===t));
+  if(t==='azan') renderAzanPage();
+  if(t==='dhikr'&&S.activeDhikrIdx===null) renderDhikrCards();
 }
 
 
@@ -2056,8 +3696,7 @@ function triggerAzan(prayer){
 // ── Iqama alert ──
 function triggerIqamaAlert(prayer){
   if(!S.azanIqamaAlert||!S.azanPerPrayer[prayer.name]) return;
-  const IQAMA_OFFSET={Fajr:15,Dhuhr:12,Asr:12,Maghrib:8,Isha:10};
-  const mins=IQAMA_OFFSET[prayer.name]||10;
+  const mins=getIqamaOffset(prayer.name);
   const iq=prayer;
   let b=$('azan-banner');
   if(!b){b=document.createElement('div');b.id='azan-banner';$('shell').appendChild(b);}
@@ -2089,8 +3728,6 @@ function scheduleAllAzans(){
 
   const now=new Date();
   const nowMs=now.getTime();
-  const IQAMA_OFFSET={Fajr:20,Dhuhr:15,Asr:15,Maghrib:5,Isha:15};
-
   S.prayers.forEach(p=>{
     if(!S.azanPerPrayer[p.name]) return;
     const h=Math.floor(p.mins/60),m=p.mins%60;
@@ -2103,13 +3740,12 @@ function scheduleAllAzans(){
       // Main azan
       ids.push(setTimeout(()=>triggerAzan(p), azanMs));
       // Iqama warning (2 min before iqama)
-      const iqOff=(IQAMA_OFFSET[p.name]||10)*60000;
+      const iqOff=getIqamaOffset(p.name)*60000;
       const iqWarn=azanMs+iqOff-120000;
       if(iqWarn>0) ids.push(setTimeout(()=>triggerIqamaAlert(p),iqWarn));
       S._scheduledAzans[p.name]=ids;
     }
   });
-  console.log('Azans scheduled for',Object.keys(S._scheduledAzans).join(', '));
 }
 
 // ── Test azan ──
@@ -2136,6 +3772,7 @@ function updateAzanUI(){
   const sel=$('sound-type-select');
   if(sel) sel.value=S.azanSoundType;
   renderPerPrayerToggles();
+  renderIqamaTiming();
 }
 
 function renderPerPrayerToggles(){
@@ -2165,13 +3802,183 @@ function togglePerPrayer(name){
   scheduleAllAzans();
 }
 
+
+// ═══════════════════════════════════════════════════════
+//  IQAMA TIMING SETTINGS
+// ═══════════════════════════════════════════════════════
+const IQAMA_PRAYERS=[
+  {name:'Fajr',   dv:'ފަތިސް',  min:5, max:30},
+  {name:'Dhuhr',  dv:'މެންދުރު', min:5, max:30},
+  {name:'Asr',    dv:'އަޞުރު',   min:5, max:30},
+  {name:'Maghrib',dv:'މަޣްރިބު', min:3, max:20},
+  {name:'Isha',   dv:'ޢިޝާ',    min:5, max:30},
+];
+
+function renderIqamaTiming(){
+  const container=$('iqama-timing-grid');
+  if(!container) return;
+  container.innerHTML='';
+  IQAMA_PRAYERS.forEach(p=>{
+    const val=S.iqamaOffset[p.name]||10;
+    container.innerHTML+=`
+      <div class="iqama-row">
+        <div class="iqama-row-left">
+          <div class="iqama-row-en">${p.name}</div>
+          <div class="iqama-row-dv">${p.dv}</div>
+        </div>
+        <div class="iqama-stepper">
+          <div class="iqama-btn" onclick="stepIqama('${p.name}',-1,${p.min},${p.max})">−</div>
+          <div class="iqama-val" id="iq-val-${p.name}">${val}</div>
+          <div class="iqama-unit">min</div>
+          <div class="iqama-btn" onclick="stepIqama('${p.name}',1,${p.min},${p.max})">+</div>
+        </div>
+      </div>`;
+  });
+}
+
+function stepIqama(name, delta, min, max){
+  const cur=S.iqamaOffset[name]||10;
+  const nv=Math.max(min,Math.min(max,cur+delta));
+  S.iqamaOffset[name]=nv;
+  const el=$('iq-val-'+name);
+  if(el){
+    el.textContent=nv;
+    el.style.color='var(--gold)';
+    setTimeout(()=>el.style.color='',600);
+  }
+  save();
+  scheduleAllAzans();
+}
+
+
+// ═══════════════════════════════════════════════════════
+//  QURAN PAGE
+// ═══════════════════════════════════════════════════════
+let _quranSearchOpen = false;
+function toggleQuranSearch(){
+  _quranSearchOpen = !_quranSearchOpen;
+  const bar=$('quran-search-bar');
+  if(bar){
+    bar.style.display=_quranSearchOpen?'block':'none';
+    if(_quranSearchOpen){
+      const inp=$('quran-search-input');
+      if(inp){setTimeout(()=>inp.focus(),100);}
+    }
+  }
+}
+function filterSurahs(q){
+  const cards=document.querySelectorAll('.surah-card');
+  const lq=q.toLowerCase().trim();
+  cards.forEach(c=>{
+    const en=c.querySelector('.surah-en')?.textContent.toLowerCase()||'';
+    const ar=c.querySelector('.surah-ar')?.textContent||'';
+    const num=c.querySelector('.surah-num')?.textContent||'';
+    const show=!lq||en.includes(lq)||ar.includes(lq)||num===lq;
+    c.style.display=show?'':'none';
+  });
+}
+
+// ═══════════════════════════════════════════════════════
+//  SETTINGS SHEETS
+// ═══════════════════════════════════════════════════════
+function openSettingsSheet(type){
+  if(type==='per-prayer'){
+    renderPerPrayerSheet();
+    $('per-prayer-shade').classList.add('open');
+  } else if(type==='iqama'){
+    renderIqamaSheet();
+    $('iqama-shade').classList.add('open');
+  }
+}
+function closeSettingsSheet(shadeId){
+  $(shadeId)?.classList.remove('open');
+}
+function closeSettingsSheetIfBg(e,shadeId){
+  if(e.target.id===shadeId) closeSettingsSheet(shadeId);
+}
+
+function renderPerPrayerSheet(){
+  const body=$('per-prayer-sheet-body');
+  if(!body) return;
+  const PRAYER_DV_MAP={Fajr:'ފަތިސް',Dhuhr:'މެންދުރު',Asr:'އަޞުރު',Maghrib:'މަޣްރިބު',Isha:'ޢިޝާ'};
+  body.innerHTML='<div style="padding:12px 20px 6px;font-size:11px;color:var(--txt3);">Choose alerts per prayer. Toggle sound, banner, and vibrate individually.</div>';
+  const prayers=PRAYER_META.filter(p=>p.name!=='Sunrise');
+  prayers.forEach(p=>{
+    const onAll=!!S.azanPerPrayer[p.name];
+    body.innerHTML+=`
+      <div class="pps-row">
+        <div class="pps-left">
+          <div class="pps-en">${p.name}</div>
+          <div class="pps-dv">${PRAYER_DV_MAP[p.name]||p.dhivehi}</div>
+        </div>
+        <div class="pps-icons">
+          <div class="pps-icon-btn ${onAll?'active':''}" title="Sound" onclick="togglePerPrayer('${p.name}');renderPerPrayerSheet();">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>${onAll?'<path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>':"<line x1='23' y1='9' x2='17' y2='15'/><line x1='17' y1='9' x2='23' y2='15'/>"}</svg>
+          </div>
+        </div>
+      </div>`;
+  });
+}
+
+function renderIqamaSheet(){
+  const body=$('iqama-sheet-body');
+  if(!body) return;
+  const IQ_PRAYERS=[
+    {name:'Fajr',dv:'ފަތިސް',min:5,max:30},
+    {name:'Dhuhr',dv:'މެންދުރު',min:5,max:30},
+    {name:'Asr',dv:'އަޞުރު',min:5,max:30},
+    {name:'Maghrib',dv:'މަޣްރިބު',min:3,max:20},
+    {name:'Isha',dv:'ޢިޝާ',min:5,max:30},
+  ];
+  body.innerHTML='<div style="padding:12px 20px 6px;font-size:11px;color:var(--txt3);">Minutes between Azan and Iqama start. Changes apply immediately.</div>';
+  IQ_PRAYERS.forEach(p=>{
+    const val=S.iqamaOffset[p.name]||10;
+    body.innerHTML+=`
+      <div class="iqama-row">
+        <div class="iqama-row-left">
+          <div class="iqama-row-en">${p.name}</div>
+          <div class="iqama-row-dv">${p.dv}</div>
+        </div>
+        <div class="iqama-stepper">
+          <div class="iqama-btn" onclick="stepIqamaSheet('${p.name}',-1,${p.min},${p.max})">−</div>
+          <div class="iqama-val" id="iqs-${p.name}">${val}</div>
+          <div class="iqama-unit">min</div>
+          <div class="iqama-btn" onclick="stepIqamaSheet('${p.name}',1,${p.min},${p.max})">+</div>
+        </div>
+      </div>`;
+  });
+  updateIqamaSummary();
+}
+
+function stepIqamaSheet(name,delta,min,max){
+  const cur=S.iqamaOffset[name]||10;
+  const nv=Math.max(min,Math.min(max,cur+delta));
+  S.iqamaOffset[name]=nv;
+  const el=$('iqs-'+name);
+  if(el){el.textContent=nv;el.style.color='var(--gold)';setTimeout(()=>el.style.color='',500);}
+  save();scheduleAllAzans();
+  updateIqamaSummary();
+}
+
+function updateIqamaSummary(){
+  const el=$('iqama-summary-sub');
+  if(el){
+    const parts=['Fajr','Dhuhr','Asr','Maghrib','Isha'].map(n=>{
+      const short={Fajr:'Fajr',Dhuhr:'Dhur',Asr:'Asr',Maghrib:'Mgrib',Isha:'Isha'};
+      return (short[n]||n)+' '+(S.iqamaOffset[n]||10);
+    });
+    el.textContent=parts.join(' · ');
+  }
+}
+
 // ═══════════════════════════════════════════════════════
 //  INIT
 // ═══════════════════════════════════════════════════════
 function init(){
   load();
   applyTheme(S.theme);
-  updateAzanUI(); // also calls applyPatternTheme
+  updateAzanUI();
+  updateIqamaSummary(); // also calls applyPatternTheme
   drawTicks();
   recalc();
   renderWeekly();
@@ -2186,3 +3993,29 @@ window.addEventListener('DOMContentLoaded',init);
 </script>
 </body>
 </html>
+  <!-- SETTINGS SHEETS -->
+  <div class="settings-sheet-shade" id="per-prayer-shade" onclick="closeSettingsSheetIfBg(event,'per-prayer-shade')">
+    <div class="settings-sheet">
+      <div class="settings-sheet-drag"></div>
+      <div class="settings-sheet-hdr">
+        <span class="settings-sheet-title">Per-Prayer Alerts</span>
+        <div class="settings-sheet-close" onclick="closeSettingsSheet('per-prayer-shade')">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </div>
+      </div>
+      <div class="settings-sheet-body" id="per-prayer-sheet-body"></div>
+    </div>
+  </div>
+
+  <div class="settings-sheet-shade" id="iqama-shade" onclick="closeSettingsSheetIfBg(event,'iqama-shade')">
+    <div class="settings-sheet">
+      <div class="settings-sheet-drag"></div>
+      <div class="settings-sheet-hdr">
+        <span class="settings-sheet-title">Custom Iqama Timing</span>
+        <div class="settings-sheet-close" onclick="closeSettingsSheet('iqama-shade')">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </div>
+      </div>
+      <div class="settings-sheet-body" id="iqama-sheet-body"></div>
+    </div>
+  </div>
