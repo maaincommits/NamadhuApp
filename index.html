@@ -10,7 +10,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=DM+Serif+Display:ital@0;1&family=Noto+Naskh+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
-<link rel="manifest" href="/manifest.json">
 </head>
 <body>
 <div id="shell">
@@ -1751,4 +1750,27 @@
 
   </body>
   <script src="script.js"></script>
+  <script>
+    // ── Service Worker registration ──────────────────────────────
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js', { scope: '/' })
+          .then((reg) => {
+            console.log('[SW] Registered, scope:', reg.scope);
+
+            // Prompt user to refresh when a new SW version is waiting
+            reg.addEventListener('updatefound', () => {
+              const newWorker = reg.installing;
+              newWorker.addEventListener('statechange', () => {
+                if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                  // New version available — optionally show a toast here
+                  console.log('[SW] New version available. Refresh to update.');
+                }
+              });
+            });
+          })
+          .catch((err) => console.error('[SW] Registration failed:', err));
+      });
+    }
+  </script>
 </html>
