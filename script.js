@@ -349,7 +349,10 @@ function renderPrayers(){
   stack.innerHTML='';
   S.prayers.forEach((p,i)=>{
     const passed=p.mins<=nowM;
-    const isActive=!passed&&i>0&&S.prayers[i-1].mins<=nowM;
+    // A prayer is "NOW" (active) if its time has come AND the next prayer hasn't started yet.
+    // This is the correct Islamic definition: you are still in a prayer's time until the
+    // next adhan is called, regardless of how much time has elapsed since the current one.
+    const isActive=passed&&(i===S.prayers.length-1||S.prayers[i+1].mins>nowM);
     const isNext=i===nextIdx;
     const ck=todayKey+p.name;
     const done=!!S.checked[ck];
@@ -1309,10 +1312,3 @@ function init(){
   setInterval(()=>{if(S.notifEnabled)scheduleAllPrayerNotifs();},3600000);
 }
 window.addEventListener('DOMContentLoaded',init);
-
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('/sw.js')
-      .then(reg => console.log('[SW] Registered', reg.scope))
-      .catch(err => console.error('[SW] Failed', err));
-  }
-
