@@ -1309,3 +1309,10 @@ function init(){
   setInterval(()=>{if(S.notifEnabled)scheduleAllPrayerNotifs();},3600000);
 }
 window.addEventListener('DOMContentLoaded',init);
+
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/sw.js')
+      .then(reg => console.log('[SW] Registered', reg.scope))
+      .catch(err => console.error('[SW] Failed', err));
+  }
+
