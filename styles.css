@@ -182,6 +182,46 @@ body{display:flex;justify-content:center;font-family:'Plus Jakarta Sans',sans-se
 }
 .hbtn:hover{background:var(--surface2);color:var(--txt);border-color:var(--border2);}
 
+/* ═══ HERO OCEAN IMAGE (light pearl / white theme only) ═══ */
+.hero-ocean-wrap{
+  display:none; /* hidden on all themes by default */
+  position:absolute;
+  top:0;left:0;right:0;
+  height:310px;
+  z-index:0;
+  pointer-events:none;
+  overflow:hidden;
+}
+.hero-ocean-img{
+  width:100%;height:100%;
+  object-fit:cover;
+  object-position:center 40%;
+  display:block;
+  opacity:0.82;
+}
+.hero-ocean-fade{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(
+    to bottom,
+    rgba(240,244,255,0.08) 0%,
+    rgba(240,244,255,0.18) 40%,
+    rgba(240,244,255,0.72) 72%,
+    rgba(240,244,255,1.00) 100%
+  );
+}
+/* Only show in the white/light-pearl theme */
+.white .hero-ocean-wrap{
+  display:block;
+}
+/* Push home page content above the image layer */
+.white #page-home .header{
+  position:relative;z-index:2;
+}
+.white #page-home .clock-hero{
+  position:relative;z-index:2;
+}
+
 /* ═══ CLOCK HERO ═══ */
 .clock-hero{padding:12px var(--px) 18px;position:relative;min-height:180px;}
 .clock-top-row{display:flex;justify-content:center;margin-bottom:10px;}
