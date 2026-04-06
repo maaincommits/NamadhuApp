@@ -5,74 +5,74 @@
 
 
 :root{
-  /* ABYSS — electric blue-black */
-  --bg:       #03050F;
-  --bg2:      #060A1A;
-  --bg3:      #0A1028;
-  --surface:  rgba(60,120,255,0.06);
-  --surface2: rgba(60,120,255,0.11);
-  --border:   rgba(80,140,255,0.10);
-  --border2:  rgba(80,140,255,0.20);
-  --txt:      #E8EFFF;
-  --txt2:     rgba(232,239,255,0.62);
-  --txt3:     rgba(232,239,255,0.36);
-  --txt4:     rgba(232,239,255,0.16);
-  --gold:     #4E9FFF;
-  --gold-lt:  #80BFFF;
-  --gold-dk:  #1E5FCC;
-  --gold-glow:rgba(78,159,255,0.22);
-  --gold-rim: rgba(78,159,255,0.28);
-  --gold-fill:rgba(78,159,255,0.10);
-  --accent:   #4E9FFF;
+  /* ABYSS — near-neutral dark, cool blue accent only */
+  --bg:       #0C0C0D;
+  --bg2:      #141415;
+  --bg3:      #1E1E20;
+  --surface:  rgba(255,255,255,0.04);
+  --surface2: rgba(255,255,255,0.08);
+  --border:   rgba(255,255,255,0.08);
+  --border2:  rgba(255,255,255,0.15);
+  --txt:      #E8EAF0;
+  --txt2:     rgba(232,234,240,0.64);
+  --txt3:     rgba(232,234,240,0.38);
+  --txt4:     rgba(232,234,240,0.16);
+  --gold:     #5B9CF6;
+  --gold-lt:  #89BBFF;
+  --gold-dk:  #2D6ACC;
+  --gold-glow:rgba(91,156,246,0.18);
+  --gold-rim: rgba(91,156,246,0.28);
+  --gold-fill:rgba(91,156,246,0.09);
+  --accent:   #5B9CF6;
   --green:    #30D080;
   --green-bg: rgba(48,208,128,0.10);
   --green-rim:rgba(48,208,128,0.28);
-  --pattern-opacity: 0.055;
+  --pattern-opacity: 0.05;
   --pattern-blend:   screen;
   --r:18px;--r-sm:12px;--r-xs:8px;--r-pill:100px;--px:18px;
-  --shell-bg: radial-gradient(ellipse 120% 60% at 50% -10%, rgba(20,60,180,0.35) 0%, transparent 60%), #03050F;
+  --shell-bg: #0C0C0D;
 }
 
 .white{
-  --bg:#F0F4FF;--bg2:#E8EDF8;--bg3:#DDE3F5;
-  --surface:rgba(10,20,80,0.04);--surface2:rgba(10,20,80,0.075);
-  --border:rgba(10,20,80,0.08);--border2:rgba(10,20,80,0.14);
-  --txt:#0A0F2E;--txt2:rgba(10,15,46,0.62);--txt3:rgba(10,15,46,0.38);--txt4:rgba(10,15,46,0.15);
-  --gold:#1A4FCC;--gold-lt:#2D6AFF;--gold-dk:#0E2E88;
-  --gold-glow:rgba(26,79,204,0.14);--gold-rim:rgba(26,79,204,0.26);--gold-fill:rgba(26,79,204,0.07);
-  --accent:#1A4FCC;
-  --green:#0A7A48;--green-bg:rgba(10,122,72,0.08);--green-rim:rgba(10,122,72,0.24);
-  --pattern-opacity: 0.09;
+  --bg:#EEF3FF;--bg2:#E2E9F8;--bg3:#D2DCEE;
+  --surface:rgba(15,30,100,0.07);--surface2:rgba(15,30,100,0.13);
+  --border:rgba(15,30,100,0.14);--border2:rgba(15,30,100,0.26);
+  --txt:#0D1F4A;--txt2:rgba(13,31,74,0.70);--txt3:rgba(13,31,74,0.46);--txt4:rgba(13,31,74,0.24);
+  --gold:#1545C8;--gold-lt:#2E65FF;--gold-dk:#0A2E8A;
+  --gold-glow:rgba(21,69,200,0.18);--gold-rim:rgba(21,69,200,0.34);--gold-fill:rgba(21,69,200,0.10);
+  --accent:#1545C8;
+  --green:#0A6E40;--green-bg:rgba(10,110,64,0.10);--green-rim:rgba(10,110,64,0.30);
+  --pattern-opacity: 0.10;
   --pattern-blend:   multiply;
-  --shell-bg: radial-gradient(ellipse 100% 50% at 50% 0%, rgba(100,140,255,0.12) 0%, transparent 55%), #F0F4FF;
+  --shell-bg:#EEF3FF;
 }
 
 .warm{
-  /* ── Maldivian Dusk — deep amber, sand & ember ── */
-  --bg:       #120A02;
-  --bg2:      #1C1008;
-  --bg3:      #281708;
-  --surface:  rgba(255,160,60,0.06);
-  --surface2: rgba(255,160,60,0.11);
-  --border:   rgba(255,160,60,0.10);
-  --border2:  rgba(255,160,60,0.22);
-  --txt:      #F5DFB8;
-  --txt2:     rgba(245,223,184,0.64);
-  --txt3:     rgba(245,223,184,0.36);
-  --txt4:     rgba(245,223,184,0.15);
-  --gold:     #E8922A;
-  --gold-lt:  #F5B96A;
-  --gold-dk:  #A05810;
-  --gold-glow:rgba(232,146,42,0.22);
-  --gold-rim: rgba(232,146,42,0.30);
-  --gold-fill:rgba(232,146,42,0.10);
-  --accent:   #E8922A;
-  --green:    #6FD08C;
-  --green-bg: rgba(111,208,140,0.10);
-  --green-rim:rgba(111,208,140,0.28);
-  --pattern-opacity: 0.055;
+  /* ── Dusk Slate — near-neutral dark, amber accent only ── */
+  --bg:       #0F0F0E;
+  --bg2:      #181816;
+  --bg3:      #222220;
+  --surface:  rgba(255,255,255,0.04);
+  --surface2: rgba(255,255,255,0.08);
+  --border:   rgba(255,255,255,0.08);
+  --border2:  rgba(255,255,255,0.15);
+  --txt:      #EDEBE6;
+  --txt2:     rgba(237,235,230,0.64);
+  --txt3:     rgba(237,235,230,0.38);
+  --txt4:     rgba(237,235,230,0.16);
+  --gold:     #D4883A;
+  --gold-lt:  #E8AA68;
+  --gold-dk:  #9A5C1A;
+  --gold-glow:rgba(212,136,58,0.18);
+  --gold-rim: rgba(212,136,58,0.28);
+  --gold-fill:rgba(212,136,58,0.09);
+  --accent:   #D4883A;
+  --green:    #4CC880;
+  --green-bg: rgba(76,200,128,0.10);
+  --green-rim:rgba(76,200,128,0.28);
+  --pattern-opacity: 0.05;
   --pattern-blend:   screen;
-  --shell-bg: #120A02;
+  --shell-bg: #0F0F0E;
 }
 
 html,body{height:100%;background:var(--bg);}
@@ -124,6 +124,10 @@ body{display:flex;justify-content:center;font-family:'Plus Jakarta Sans',sans-se
   background:radial-gradient(circle, var(--gold-glow) 0%, transparent 65%);
   pointer-events:none;z-index:0;
   transition:background 0.5s;
+}
+/* No top glow blob on abyss — flat dark background */
+#shell:not(.white):not(.warm) #top-glow{
+  display:none;
 }
 
 /* ═══ SCROLL ═══ */
@@ -227,11 +231,84 @@ body{display:flex;justify-content:center;font-family:'Plus Jakarta Sans',sans-se
 .white #hero-ocean-light .hero-ocean-fade{
   background:linear-gradient(
     to bottom,
-    rgba(240,244,255,0.06) 0%,
-    rgba(240,244,255,0.20) 42%,
-    rgba(240,244,255,0.75) 72%,
-    rgba(240,244,255,1.00) 100%
+    rgba(238,243,255,0.06) 0%,
+    rgba(238,243,255,0.22) 42%,
+    rgba(238,243,255,0.78) 72%,
+    rgba(238,243,255,1.00) 100%
   );
+}
+
+/* ── White theme contrast boosts ── */
+/* Nav pill needs a solid base so icons don't vanish */
+.white .nav-pill{
+  background:rgba(255,255,255,0.82);
+  border-color:rgba(15,30,100,0.18);
+  box-shadow:0 4px 24px rgba(10,20,80,0.14);
+}
+.white .nav-item{color:rgba(8,14,40,0.40);}
+.white .nav-item.active{
+  background:var(--gold-fill);
+  color:var(--gold);
+  border-color:var(--gold-rim);
+}
+/* Cards — more visible surfaces */
+.white .prayer-row,
+.white .next-card,
+.white .weekly-glass,
+.white .qibla-card{
+  background:rgba(255,255,255,0.72);
+  border-color:rgba(15,30,100,0.16);
+  box-shadow:0 2px 12px rgba(10,20,80,0.08);
+}
+.white .prayer-row:hover{
+  background:rgba(255,255,255,0.90);
+  border-color:rgba(15,30,100,0.28);
+}
+.white .prayer-row.is-active{
+  background:rgba(21,69,200,0.10);
+  border-color:rgba(21,69,200,0.36);
+  box-shadow:0 0 20px rgba(21,69,200,0.12);
+}
+/* Icon circles — visible fill */
+.white .prayer-icon-wrap{
+  background:rgba(15,30,100,0.08);
+  border-color:rgba(15,30,100,0.18);
+  color:rgba(13,31,74,0.50);
+}
+/* Section label — darker so it's legible */
+.white .section-label{color:rgba(13,31,74,0.50);}
+/* Loc pill & header buttons — frosted glass over hero image, matching warm screenshot */
+.white .loc-pill,
+.white .hbtn{
+  background:rgba(255,255,255,0.14);
+  border:1px solid rgba(255,255,255,0.18);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  box-shadow:none;
+  color:var(--txt);
+}
+.white .loc-pill:hover,
+.white .hbtn:hover{
+  background:rgba(255,255,255,0.24);
+  border-color:rgba(255,255,255,0.28);
+}
+/* Hijri pill — identical treatment */
+.white .clock-hijri-pill{
+  background:rgba(255,255,255,0.14);
+  border:1px solid rgba(255,255,255,0.18);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  box-shadow:none;
+}
+/* Weekly bars empty state */
+.white .wbar.empty{background:rgba(15,30,100,0.14);}
+/* Progress track */
+.white .progress-track{background:rgba(15,30,100,0.14);}
+/* Check ring */
+.white .check-ring{border-color:rgba(15,30,100,0.28);}
+/* Settings cards */
+.white .settings-card{
+  background:rgba(255,255,255,0.72);
+  border-color:rgba(15,30,100,0.16);
+  box-shadow:0 2px 10px rgba(10,20,80,0.07);
 }
 
 /* Maldivian Dusk / warm theme — lantern sunset */
@@ -245,10 +322,10 @@ body{display:flex;justify-content:center;font-family:'Plus Jakarta Sans',sans-se
 .warm #hero-ocean-warm .hero-ocean-fade{
   background:linear-gradient(
     to bottom,
-    rgba(18,10,2,0.10) 0%,
-    rgba(18,10,2,0.22) 38%,
-    rgba(18,10,2,0.70) 68%,
-    rgba(18,10,2,1.00) 100%
+    rgba(15,15,14,0.10) 0%,
+    rgba(15,15,14,0.22) 38%,
+    rgba(15,15,14,0.70) 68%,
+    rgba(15,15,14,1.00) 100%
   );
 }
 
@@ -257,16 +334,16 @@ body{display:flex;justify-content:center;font-family:'Plus Jakarta Sans',sans-se
   display:block;
 }
 #shell:not(.white):not(.warm) #hero-ocean-abyss .hero-ocean-img{
-  opacity:0.68;
+  opacity:0.45;
   object-position:center 30%;
 }
 #shell:not(.white):not(.warm) #hero-ocean-abyss .hero-ocean-fade{
   background:linear-gradient(
     to bottom,
-    rgba(3,5,15,0.08) 0%,
-    rgba(3,5,15,0.22) 38%,
-    rgba(3,5,15,0.72) 68%,
-    rgba(3,5,15,1.00) 100%
+    rgba(12,12,13,0.18) 0%,
+    rgba(12,12,13,0.42) 35%,
+    rgba(12,12,13,0.82) 62%,
+    rgba(12,12,13,1.00) 100%
   );
 }
 
