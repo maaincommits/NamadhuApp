@@ -48,17 +48,31 @@
 }
 
 .warm{
-  --bg:#090909;--bg2:#111111;--bg3:#1C1C1C;
-  --surface:rgba(255,255,255,0.04);--surface2:rgba(255,255,255,0.075);
-  --border:rgba(255,255,255,0.08);--border2:rgba(255,255,255,0.14);
-  --txt:#EFEFEF;--txt2:rgba(239,239,239,0.62);--txt3:rgba(239,239,239,0.36);--txt4:rgba(239,239,239,0.14);
-  --gold:#B8B8B8;--gold-lt:#D8D8D8;--gold-dk:#707070;
-  --gold-glow:rgba(184,184,184,0.15);--gold-rim:rgba(184,184,184,0.22);--gold-fill:rgba(184,184,184,0.08);
-  --accent:#B8B8B8;
-  --green:#40CC80;--green-bg:rgba(64,204,128,0.10);--green-rim:rgba(64,204,128,0.28);
-  --pattern-opacity: 0.05;
+  /* ── Maldivian Dusk — deep amber, sand & ember ── */
+  --bg:       #120A02;
+  --bg2:      #1C1008;
+  --bg3:      #281708;
+  --surface:  rgba(255,160,60,0.06);
+  --surface2: rgba(255,160,60,0.11);
+  --border:   rgba(255,160,60,0.10);
+  --border2:  rgba(255,160,60,0.22);
+  --txt:      #F5DFB8;
+  --txt2:     rgba(245,223,184,0.64);
+  --txt3:     rgba(245,223,184,0.36);
+  --txt4:     rgba(245,223,184,0.15);
+  --gold:     #E8922A;
+  --gold-lt:  #F5B96A;
+  --gold-dk:  #A05810;
+  --gold-glow:rgba(232,146,42,0.22);
+  --gold-rim: rgba(232,146,42,0.30);
+  --gold-fill:rgba(232,146,42,0.10);
+  --accent:   #E8922A;
+  --green:    #6FD08C;
+  --green-bg: rgba(111,208,140,0.10);
+  --green-rim:rgba(111,208,140,0.28);
+  --pattern-opacity: 0.055;
   --pattern-blend:   screen;
-  --shell-bg: #090909;
+  --shell-bg: #120A02;
 }
 
 html,body{height:100%;background:var(--bg);}
@@ -182,9 +196,9 @@ body{display:flex;justify-content:center;font-family:'Plus Jakarta Sans',sans-se
 }
 .hbtn:hover{background:var(--surface2);color:var(--txt);border-color:var(--border2);}
 
-/* ═══ HERO OCEAN IMAGE (light pearl / white theme only) ═══ */
+/* ═══ HERO OCEAN IMAGE (theme-specific) ═══ */
 .hero-ocean-wrap{
-  display:none; /* hidden on all themes by default */
+  display:none;
   position:absolute;
   top:0;left:0;right:0;
   height:310px;
@@ -195,30 +209,74 @@ body{display:flex;justify-content:center;font-family:'Plus Jakarta Sans',sans-se
 .hero-ocean-img{
   width:100%;height:100%;
   object-fit:cover;
-  object-position:center 40%;
   display:block;
-  opacity:0.82;
 }
 .hero-ocean-fade{
   position:absolute;
   inset:0;
+}
+
+/* Light Pearl / white theme — ocean wave */
+.white #hero-ocean-light{
+  display:block;
+}
+.white #hero-ocean-light .hero-ocean-img{
+  opacity:0.82;
+  object-position:center 40%;
+}
+.white #hero-ocean-light .hero-ocean-fade{
   background:linear-gradient(
     to bottom,
-    rgba(240,244,255,0.08) 0%,
-    rgba(240,244,255,0.18) 40%,
-    rgba(240,244,255,0.72) 72%,
+    rgba(240,244,255,0.06) 0%,
+    rgba(240,244,255,0.20) 42%,
+    rgba(240,244,255,0.75) 72%,
     rgba(240,244,255,1.00) 100%
   );
 }
-/* Only show in the white/light-pearl theme */
-.white .hero-ocean-wrap{
+
+/* Maldivian Dusk / warm theme — lantern sunset */
+.warm #hero-ocean-warm{
   display:block;
 }
-/* Push home page content above the image layer */
-.white #page-home .header{
-  position:relative;z-index:2;
+.warm #hero-ocean-warm .hero-ocean-img{
+  opacity:0.75;
+  object-position:center 35%;
 }
-.white #page-home .clock-hero{
+.warm #hero-ocean-warm .hero-ocean-fade{
+  background:linear-gradient(
+    to bottom,
+    rgba(18,10,2,0.10) 0%,
+    rgba(18,10,2,0.22) 38%,
+    rgba(18,10,2,0.70) 68%,
+    rgba(18,10,2,1.00) 100%
+  );
+}
+
+/* Abyss / midnight theme — moonlit Maldives beach */
+#shell:not(.white):not(.warm) #hero-ocean-abyss{
+  display:block;
+}
+#shell:not(.white):not(.warm) #hero-ocean-abyss .hero-ocean-img{
+  opacity:0.68;
+  object-position:center 30%;
+}
+#shell:not(.white):not(.warm) #hero-ocean-abyss .hero-ocean-fade{
+  background:linear-gradient(
+    to bottom,
+    rgba(3,5,15,0.08) 0%,
+    rgba(3,5,15,0.22) 38%,
+    rgba(3,5,15,0.72) 68%,
+    rgba(3,5,15,1.00) 100%
+  );
+}
+
+/* Keep UI layers above hero image */
+.white #page-home .header,
+.warm  #page-home .header,
+#shell:not(.white):not(.warm) #page-home .header,
+.white #page-home .clock-hero,
+.warm  #page-home .clock-hero,
+#shell:not(.white):not(.warm) #page-home .clock-hero{
   position:relative;z-index:2;
 }
 
