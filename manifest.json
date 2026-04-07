@@ -1,23 +1,87 @@
 {
-  "background_color": "#000000",
-  "dir": "auto",
-  "display": "fullscreen",
+  "packageId": "app.ibadah.pwa",
+  "host": "namadhu-app.vercel.app",
   "name": "Ibadah",
-  "orientation": "portrait",
-  "scope": "/",
-  "short_name": "Ibadah",
-  "start_url": "https://namadhu-app.vercel.app/",
-  "theme_color": "#0a0a0f",
-  "id": "ibadah",
-  "lang": "en",
-  "categories": [
-    "education",
-    "lifestyle",
-    "productivity",
-    "utilities"
+  "launcherName": "Ibadah",
+  "display": "standalone",
+  "themeColor": "#0A0A0F",
+  "themeColorDark": "#0A0A0F",
+  "navigationColor": "#0A0A0F",
+  "navigationColorDark": "#0A0A0F",
+  "navigationDividerColor": "#0A0A0F",
+  "navigationDividerColorDark": "#0A0A0F",
+  "backgroundColor": "#0A0A0F",
+  "enableNotifications": true,
+  "startUrl": "/",
+  "iconUrl": "https://namadhu-app.vercel.app/icons/icon-1024x1024.png",
+  "maskableIconUrl": "https://namadhu-app.vercel.app/icons/icon-1024x1024.png",
+  "monochromeIconUrl": "https://namadhu-app.vercel.app/icons/icon-1024x1024.png",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "/Users/otheruser/Documents/NamaadhuApp/signing.keystore",
+    "alias": "ibadah"
+  },
+  "appVersionName": "36",
+  "appVersionCode": 36,
+  "shortcuts": [
+    {
+      "name": "Prayer Times",
+      "shortName": "Prayers",
+      "url": "https://namadhu-app.vercel.app/?tab=home&source=shortcut",
+      "chosenIconUrl": "https://namadhu-app.vercel.app/icons/icon-96x96.png"
+    },
+    {
+      "name": "Qibla Direction",
+      "shortName": "Qibla",
+      "url": "https://namadhu-app.vercel.app/?tab=qibla&source=shortcut",
+      "chosenIconUrl": "https://namadhu-app.vercel.app/icons/icon-96x96.png"
+    },
+    {
+      "name": "Azan Alerts",
+      "shortName": "Azan",
+      "url": "https://namadhu-app.vercel.app/?tab=azan&source=shortcut",
+      "chosenIconUrl": "https://namadhu-app.vercel.app/icons/icon-96x96.png"
+    },
+    {
+      "name": "Dhikr Counter",
+      "shortName": "Dhikr",
+      "url": "https://namadhu-app.vercel.app/?tab=dhikr&source=shortcut",
+      "chosenIconUrl": "https://namadhu-app.vercel.app/icons/icon-96x96.png"
+    }
   ],
-  "display_override": [
-    "fullscreen",
-    "window-controls-overlay"
-  ]
+  "generatorApp": "bubblewrap-cli",
+  "webManifestUrl": "https://namadhu-app.vercel.app/manifest.json",
+  "fallbackType": "customtabs",
+  "features": {
+    "locationDelegation": {
+      "enabled": true
+    }
+  },
+  "alphaDependencies": {
+    "enabled": false
+  },
+  "enableUrlBarHiding": true,
+  "enableSiteSettingsShortcut": true,
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "fullScopeUrl": "https://namadhu-app.vercel.app/",
+  "minSdkVersion": 21,
+  "shareTarget": {
+    "action": "https://namadhu-app.vercel.app/share-target",
+    "method": "GET",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url"
+    }
+  },
+  "orientation": "portrait",
+  "fingerprints": [],
+  "additionalTrustedOrigins": [],
+  "retainedBundles": [],
+  "protocolHandlers": [],
+  "fileHandlers": [],
+  "launchHandlerClientMode": "navigate-existing",
+  "displayOverride": [],
+  "appVersion": "36"
 }
