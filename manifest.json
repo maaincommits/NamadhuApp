@@ -2,7 +2,7 @@
   "packageId": "app.ibadah.pwa",
   "host": "namadhu-app.vercel.app",
   "name": "Ibadah",
-  "short-name": "Ibadah"
+  "short_name": "Ibadah"
   "launcherName": "Ibadah",
   "display": "standalone",
   "themeColor": "#0A0A0F",
