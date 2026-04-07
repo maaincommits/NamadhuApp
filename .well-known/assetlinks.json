@@ -1,1 +1,8 @@
-
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.ibadah.app",
+        "sha256_cert_fingerprints": ["FE:FF:9F:B8:C1:31:9A:33:FF:31:A5:00:0D:0E:B8:32:6E:2E:BA:B7:26:F8:8E:03:E2:85:A3:95:E6:55:2C:31"]
+      }
+    }]
